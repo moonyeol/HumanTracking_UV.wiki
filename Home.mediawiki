@@ -13,3 +13,5 @@ OpenCV 4.0을 Python이 아닌 리눅스에서 직접 빌드하여 설치하는 
 <pre>$ sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
 $ sudo apt update
 $ sudo apt install libjasper1 libjasper-dev</pre>
+
+===YOLOv3===
