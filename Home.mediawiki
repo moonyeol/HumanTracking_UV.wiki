@@ -6,3 +6,10 @@
 ===OpenCV 4.0===
 :''출처: http://docs.opencv.org/4.0.1/d7/d9f/tutorial_linux_install.html''
 OpenCV 4.0을 Python이 아닌 리눅스에서 직접 빌드하여 설치하는 방법을 설명한다.
+
+비록 <code>libjasper-dev</code> 패키지는 선택적이지만, Ubuntu 17.0 이상 버전에는 더이상 지원되지 않는다:
+<pre>E: Unable to locate package libjasper-dev</pre>
+위와 같은 오류가 발생하였을 시 아래의 코드를 통해 설치할 수 있다.
+<pre>$ sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
+$ sudo apt update
+$ sudo apt install libjasper1 libjasper-dev</pre>
