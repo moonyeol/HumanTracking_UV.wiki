@@ -26,5 +26,6 @@ sudo apt update
 sudo apt install libjasper1 libjasper-dev
 ```
 
+빌드를 하는데 필요한 패키지를 설치한 다음에는 OpenCV 4.0.1을 빌드하기 위한 코드 파일들이 받아야 한다. 
 
 ## YOLOv3
