@@ -1,6 +1,11 @@
-# 라이브러리 설치
+# 인간추적 무인차량
 
-본 프로젝트를 진행하기 위해 필요한 라이브러리 혹은 소프트웨어 설치 및 방법을 설명한다. 리눅스 기반으로 진행된 프로젝트이므로 윈도우와 상당히 다르다는 점을 고려하여 차후에도 손쉽게 설치할 수 있도록 기록하는 차원에서 생성된 문서이다.
+## 하드웨어 및 소프트웨어
+
+
+
+* NVIDIA Jetson Nano
+  * Sandisk microSDXC Extreme 64 GB U3 Class-10 A1 V30
 
 ## 설치: CUDA 10.0
 
@@ -44,10 +49,25 @@ CUDA 10.0을 설치하기 전에 학습에 사용할 컴퓨터가 CUDA를 사용
 
 NVIDIA SDK Manager은 [*NVIDIA JetPack*](https://developer.nvidia.com/embedded/jetpack) 웹페이지에서 다운로드를 할 수 있다. SDK Manager는 상황에 따른 개발자들이 필요한 SDK를 제공하는데, 본 프로젝트에서는 NVIDIA 테그라 플랫폼(i.e., NVIDIA Jetson TX series, Jetson Nano)에 적용될 수 있는 NVIDIA JetPack SDK를 사용한다. JetPack SDK는 자동적으로 가장 최신의 JetPack 4.2 솔루션을 제공하며 (2019년 6월 기준), 솔루션 안에는 L4T 32.1(Linux for Tegra)이란 NVIDIA에서 제공하는 테그라 플랫폼 전용 리눅스 배포판 및 CUDA와 cuDNN 등이 포함되어 있다.
 
+NVIDIA Jetson Nano는 다른 테그라 플랫폼과 달리 내장 저장공간이 존재하지 않으며, JetPack은 따로 microSD 카드에 설치되어야 한다 (구매시 미포함). 이는 또한 JetPack 설치방식이 기존의 테그라 플랫폼과 달리 microSD에 직접 설치한다.
 
+JetPack 4.2는 컴퓨터에 다음 라이브러리를 설치한다:
 
+* CUDA 10.0
+* OpenCV 3.3.1
+* VisionWorks 1.6
+* NVIDIA Nsight Graphics
+* NVIDIA Nsight Systems
 
+JetPack 4.2는 테그라에 다음 소프트웨어 및 라이브러리를 설치한다:
 
+* L4T 32.1 및 드라이버
+* Multimedia API 32.1
+* CUDA Toolkit 10.0 (L4T)
+* cuDNN 7.3
+* TensorRT 5.0
+* OpenCV 3.3.1
+* VisionWorks 1.6
 
 
 ## OpenCV 4.0.1
