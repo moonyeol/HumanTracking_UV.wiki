@@ -44,7 +44,9 @@ CUDA 10.0을 설치하기 전에 학습에 사용할 컴퓨터가 CUDA를 사용
 
 위의 요구사항을 전부 만족하면 본격적으로 CUDA 설치를 진행한다. CUDA는 [*리눅스를 위한 CUDA 설치*](https://developer.nvidia.com/cuda-downloads?target_os=Linux) 웹페이지를 확인하여 설치할 수 있으나, 간편하게 NVIDIA SDK Manager을 사용하면 CUDA 이외의 인공지능 학습 및 사용에 필요한 관련 라이브러리와 패키지를 한 번에 설치해 준다.
 
-NVIDIA SDK Manager은 [*NVIDIA JetPack*](https://developer.nvidia.com/embedded/jetpack) 웹페이지에서 다운로드를 할 수 있다.
+위의 요구사항을 전부 만족하면 본격적으로 CUDA 설치를 진행한다. CUDA는 [*리눅스를 위한 CUDA 설치*](https://developer.nvidia.com/cuda-downloads?target_os=Linux) 웹페이지를 확인하여 설치할 수 있으나, 간편하게 NVIDIA SDK Manager을 사용하면 CUDA 이외의 인공지능 학습 및 사용에 필요한 관련 라이브러리와 패키지를 한 번에 설치해 준다.
+
+NVIDIA SDK Manager은 [*NVIDIA JetPack*](https://developer.nvidia.com/embedded/jetpack) 웹페이지에서 다운로드를 할 수 있다. SDK Manager는 상황에 따른 개발자들이 필요한 SDK를 제공하는데, 본 프로젝트에서는 NVIDIA 테그라 플랫폼(i.e., NVIDIA Jetson TX series, Jetson Nano)에 적용될 수 있는 NVIDIA JetPack SDK를 사용한다. JetPack SDK는 자동적으로 가장 최신의 JetPack 4.2 솔루션을 제공하며 (2019년 6월 기준), 솔루션 안에는 L4T 32.1(Linux for Tegra)이란 NVIDIA에서 제공하는 테그라 플랫폼 전용 리눅스 배포판 및 CUDA와 cuDNN 등이 포함되어 있다.
 
 
 
