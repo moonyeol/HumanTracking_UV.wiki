@@ -69,8 +69,14 @@ JetPack 4.2는 테그라에 다음 소프트웨어 및 라이브러리를 설치
 * OpenCV 3.3.1
 * VisionWorks 1.6
 
+## 설치: OPENCV 4.0.1
 
-## OpenCV 4.0.1
+본 프로젝트는 YOLOv3 학습 모델을 OpenCV에 사용할 수 있도록 하기 위해서는 OpenCV 3.4.2 이상이어야 한다. 그러나 JetPack 4.2는 자동적으로 3.3.1을 설치하는 관계로 새로 설치해야 할 필요가 있다. 그 전에 충돌을 방지하기 위해 JetPack 4.2로부터 설치된 OpenCV 3.3.1을 우선적으로 제거해야 한다.
+
+----
+
+
+
 *출처: http://docs.opencv.org/4.0.1/d7/d9f/tutorial_linux_install.html*
 
 본 부문은 OpenCV 4.0.1을 리눅스에 빌드하는 절차를 설명한다.
