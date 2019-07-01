@@ -43,31 +43,36 @@ CUDA 10.0을 설치하기 전에 학습에 사용할 컴퓨터가 CUDA를 사용
    $ gcc -v
    ```
 
-   만일 GCC가 설치되지 않았으면 `sudo apt-get install gcc` 명령어를 입력하여 설치할 수 있다.
+   GCC가 설치되지 않았으면 개발에 필요한 패키지인 `gcc` 및 `g++` 그리고 `make` 등을 설치하는 아래의 명령어를 입력한다.
+   
+   ```
+   $ sudo apt install build-essential
+   ```
+   
+   만일 GCC만 설치하기를 원하면 `sudo apt-get install gcc` 명령어를 입력하여 GCC만 설치할 수 있다.
 
-위의 요구사항을 전부 만족하면 본격적으로 CUDA 설치를 진행한다. CUDA는 [*리눅스를 위한 CUDA 설치*](https://developer.nvidia.com/cuda-downloads?target_os=Linux) 웹페이지를 확인하여 설치할 수 있으나, 간편하게 NVIDIA SDK Manager을 사용하면 CUDA 이외의 인공지능 학습 및 사용에 필요한 관련 라이브러리와 패키지를 한 번에 설치해 준다.
+위의 점검사항이 모두 확인되었으며 CUDA 설치가 가능하다고 판단될 시, [*CUDA Toolkit 10.0 Archive*](https://developer.nvidia.com/cuda-10.0-download-archive) 웹페이지에서 안내하는 절차를 그대로 이행한다. 단, .deb 확장자 파일로 설치를 하되 라이브러리 패키지를 CUDA 10.0으로 유지시키기 위해서는 마지막 4단계에서 `sudo apt-get install cuda-10-0`이라고 명시를 해야한다. 이를 명시하지 않을 경우 자동적으로 CUDA가 새 버전 출시 시 업그레이드되는 불상사를 격게 된다. 
 
-NVIDIA SDK Manager은 [*NVIDIA JetPack*](https://developer.nvidia.com/embedded/jetpack) 웹페이지에서 다운로드를 할 수 있다. SDK Manager는 상황에 따른 개발자들이 필요한 SDK를 제공하는데, 본 프로젝트에서는 NVIDIA 테그라 플랫폼(i.e., NVIDIA Jetson TX series, Jetson Nano)에 적용될 수 있는 NVIDIA JetPack SDK를 사용한다. JetPack SDK는 자동적으로 가장 최신의 JetPack 4.2 솔루션을 제공하며 (2019년 6월 기준), 솔루션 안에는 L4T 32.1(Linux for Tegra)이란 NVIDIA에서 제공하는 테그라 플랫폼 전용 리눅스 배포판 및 CUDA와 cuDNN 등이 포함되어 있다.
+위의 절차를 정상적으로 마쳤으면 CUDA 10.0 Toolkit 및 드라이버 패키지가 설치되었을 거다. CUDA 10.0이 제대로 설치되었는지 확인하기 위해서는 아래의 명령어로 확인한다:
 
-NVIDIA Jetson Nano는 다른 테그라 플랫폼과 달리 내장 저장공간이 존재하지 않으며, JetPack은 따로 microSD 카드에 설치되어야 한다 (구매시 미포함). 이는 또한 JetPack 설치방식이 기존의 테그라 플랫폼과 달리 microSD에 직접 설치한다.
+```
+$ cat /usr/local/cuda/version.txt
+```
 
-JetPack 4.2는 컴퓨터에 다음 라이브러리를 설치한다:
+마지막 4단계에서 `cuda-10-0`이라고 명시를 하였으면 `CUDA VERSION 10.0.130`과 같이 CUDA 10.0이라고 나타나지만, 라이브러리를 명시하지 않았으면 더 높은 버전의 CUDA가 설치되었을 거다.
 
-* CUDA 10.0
-* OpenCV 3.3.1
-* VisionWorks 1.6
-* NVIDIA Nsight Graphics
-* NVIDIA Nsight Systems
 
-JetPack 4.2는 테그라에 다음 소프트웨어 및 라이브러리를 설치한다:
 
-* L4T 32.1 및 드라이버
-* Multimedia API 32.1
-* CUDA Toolkit 10.0 (L4T)
-* cuDNN 7.3
-* TensorRT 5.0
-* OpenCV 3.3.1
-* VisionWorks 1.6
+
+
+
+
+CUDA를 정상적인 절차를 거쳐 제거하기 위해서는 Toolkit 및 드라이버를 모두 삭제해야 한다. 아래는 .deb 확장자 파일로 설치한 경우 각각 CUDA 10.0 Toolkit 및 드라이버를 삭제하는 명령어이다.
+
+```
+$ sudo apt-get --purge remove "*cublas*" "cuda*"
+$ sudo apt-get --purge remove "*nvidia*"
+```
 
 ## 설치: OPENCV 4.0.1
 
