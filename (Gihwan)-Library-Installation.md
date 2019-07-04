@@ -50,16 +50,53 @@ CUDA 10.0을 설치하기 전에 학습에 사용할 컴퓨터가 CUDA를 사용
    ```
    
    만일 GCC만 설치하기를 원하면 `sudo apt-get install gcc` 명령어를 입력하여 GCC만 설치할 수 있다.
+   
+4. **리눅스 커널의 버전 호환성 확인:**
 
-위의 점검사항이 모두 확인되었으며 CUDA 설치가 가능하다고 판단될 시, [*CUDA Toolkit 10.0 Archive*](https://developer.nvidia.com/cuda-10.0-download-archive) 웹페이지에서 안내하는 절차를 그대로 이행한다. 단, .deb 확장자 파일로 설치를 하되 라이브러리 패키지를 CUDA 10.0으로 유지시키기 위해서는 마지막 4단계에서 `sudo apt-get install cuda-10-0`이라고 명시를 해야한다. 이를 명시하지 않을 경우 자동적으로 CUDA가 새 버전 출시 시 업그레이드되는 불상사를 격게 된다. 
+   컴퓨터의 하드웨어와 직접적으로 상호작용을 하는 가장 작은 단위의 업데이트 가능한 소프트웨어를 커널(kernel)이라고 부른다. 이 커널이 제대로 작동하기 위해서는 동일한 버전의 커널 헤더 (kernel-header) 및 커널 개발 패키지(kernel development package; kernel-devel)가 필요하다.
 
-위의 절차를 정상적으로 마쳤으면 CUDA 10.0 Toolkit 및 드라이버 패키지가 설치되었을 거다. CUDA 10.0이 제대로 설치되었는지 확인하기 위해서는 아래의 명령어로 확인한다:
+   커널 헤더는 리눅스 커널 전용의 C 헤더 파일을 담고 있으며, 커널을 컴파일하는데 시스템 환경 정의 및 커널과 상호작용하는 코드에 다양한 함수를 제공한다. 커널 개발 피키지는 커널을 컴파일하고 커널의 일부로써 실행될 파일(예. 커널 모듈)을 담는 파일 패키지이다. 즉, 커널은 NVIDIA GPU 하드웨어를 정상적으로 실행하기 위해서 반드시 확인해야 하는 사항이다. 잘못된 커널 버전의 설치는 GPU의 정상적 실행을 보장하지 않는다.
+
+   현재 리눅스에서 사용 중인 커널은 아래의 명령어로 확인할 수 있다.
+
+   ```
+   $ uname -r 
+   ```
+
+   이를 토대로 커널 버전에 맞는 커널 헤더 및 커널 개발 패키지를 다음 명령어를 통해 설치한다.
+
+   ```
+   $ sudo apt-get install linux-headers-$(uname -r)
+   ```
+
+위의 점검사항이 모두 확인되었으며 CUDA 설치가 가능하다고 판단될 시, [*CUDA Toolkit 10.0 Archive*](https://developer.nvidia.com/cuda-10.0-download-archive) 웹페이지에서 안내하는 절차를 그대로 이행한다.
+
+```
+$ sudo dpkg -i cuda-repo-ubuntu1804_10.0.130-1_amd64.deb
+$ sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/7fa2af80.pub
+$ sudo apt-get update
+$ sudo apt-get install cuda-10-0
+```
+
+.deb 확장자 파일로 설치를 하되 라이브러리 패키지를 CUDA 10.0으로 유지시키기 위해서는 마지막 4단계에서 `sudo apt-get install cuda-10-0`이라고 명시를 해야한다. 이를 명시하지 않을 경우 자동적으로 CUDA가 새 버전 출시 시 업그레이드되는 불상사를 격게 된다. 
+
+위의 절차를 정상적으로 마쳤으면 CUDA 10.0 Toolkit 및 그래픽 드라이버가 설치되었을 거다. CUDA 10.0이 제대로 설치되었는지 확인하기 위해서는 아래의 명령어로 확인한다:
 
 ```
 $ cat /usr/local/cuda/version.txt
 ```
 
 마지막 4단계에서 `cuda-10-0`이라고 명시를 하였으면 `CUDA VERSION 10.0.130`과 같이 CUDA 10.0이라고 나타나지만, 라이브러리를 명시하지 않았으면 더 높은 버전의 CUDA가 설치되었을 거다.
+
+설치가 완료된 이후 Toolkit 및 드라이버를 사용할 수 있도록 반드시 환경변수를 다음과 같이 설정한다.
+
+```
+$ export PATH=/usr/local/cuda-10.0/bin${PATH:+:${PATH}}
+```
+
+POWER9 문서 내용은 무시하면 되며, 이에 대한 설명은 아래와 같다.
+
+> NVIDIA에서 제공한 CUDA 설치 문서에서는 POWER9은 설치 이후에 반드시 점검해야 하는 사항이라고 설명한다. 심지어 POWER9 요소를 처리하지 않을 시 CUDA 드라이버는 실행되지 않는다고 하지만, POWER9는 간단히 설명하자면 IBM에서 제작한 고성능 *서버용* CPU이다. 심지어 대부분 사용자들은 자신들이 사용하는 CPU가 POWER9인지도 모르는 상황에서 NVIDIA가 거의 포괄적으로 일반화하여 반드시 작업하라거 설명한 것은 NVIDIA의 문서작성에 문제가 있음을 지적한다.
 
 
 
