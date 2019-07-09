@@ -5,7 +5,7 @@
 
 
 * NVIDIA Jetson Nano
-  * Sandisk microSDXC Extreme 64 GB U3 Class-10 A1 V30
+  * Sandisk microSDXC Extreme 64 GB U3 Class-10 A2 V30
 
 ## 라이브러리: CUDA 10.0
 
