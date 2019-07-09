@@ -229,39 +229,65 @@ $ sudo apt-get --purge remove "*cublas*" "cuda*"
 $ sudo apt-get --purge remove "*nvidia*"
 ```
 
-.run 확장자로 설치하였을 경우는 삭제 방법이 다르므로 문서를 확인하기를 바란다.
+.run 확장자로 설치하였을 경우는 삭제 방법이 다르므로 문서를 확인하도록 한다.
 
 ## 라이브러리: OpenCV 4.0.1
 
 ### OpenCV 4.0.1 설치
-본 프로젝트는 YOLOv3 학습 모델을 OpenCV에 사용할 수 있도록 하기 위해서는 OpenCV 3.4.2 이상이어야 한다. 그러나 JetPack 4.2는 자동적으로 3.3.1을 설치하는 관계로 새로 설치해야 할 필요가 있다. 그 전에 충돌을 방지하기 위해 JetPack 4.2로부터 설치된 OpenCV 3.3.1을 우선적으로 제거해야 한다.
-
-----
 
 
+OpenCV 4.0.1에 대한 설치 방법은 [*OpenCV 공식 사이트*](http://docs.opencv.org/4.0.1/d7/d9f/tutorial_linux_install.html)에서도 명시되어 있으나, 본 문서에서는 각 절차에 대한 설명과 해석을 담아 이해를 도울 것이다. 설치는 Ubuntu 10.04을 통해서만 검증되었으므로, Ubuntu 18.04 LTS에도 작동할 수 있으나 일부 설치 과정에서는 문제가 생길 수가 있다. 그러므로 본 문서는 설치 중 발생할 수 있는 오류에 대한 대안과 주의사항을 알려주기 위해 작성되었다.
 
-*출처: http://docs.opencv.org/4.0.1/d7/d9f/tutorial_linux_install.html*
-
-본 부문은 OpenCV 4.0.1을 리눅스에 빌드하는 절차를 설명한다.
-
-다음 명령어를 입력하여 OpenCV 4.0.1을 빌드하기 위해 필요한 패키지를 설치한다:
-```
-[컴파일러] sudo apt-get install build-essential
-[필수요소] sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
-[선택요소] sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libdc1394-22-dev
+OpenCV 4.0.1를 설치하기 위해 필요한 라이브러리 및 패키지를 아래의 명령어를 통해 설치한다.
+```makefile
+$ sudo apt-get install build-essential
+$ sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
+$ sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libdc1394-22-dev
 ```
 
-출처 사이트에서는 <code>libjasper-dev</code> 패키지를 선택요소로 넣었지만, Ubuntu 17.0 이상 버전에는 더이상 지원되지 않는다:
+위의 명령어에서 설치한 것은 순서대로 다음과 같다:
+
+1. 컴파일에 필요한 `gcc` 및 `make` 명령어를 사용할 수 있도록 하는 패키지를 설치.
+2. OpenCV를 설치하는데 직접적으로 필요한 라이브러리 및 패키지 설치.
+3. 그 외에 필수요소가 아닌 선택적 설치 요소이며 OpenCV에 사용하는데 유용한 패키지 설치.
+
+공식 사이트에서는 `libjasper-dev` 패키지를 선택적 설치 요소라고 하였으나, 이를 설치하기를 희망하는 유저들은 해당 패키지를 다운로드할 수 없는 문제를 겪게된다. 그 이유는 본 패키지가 Ubuntu 17.0 이상 버전에는 더이상 지원되지 않기 때문이다.
+
 ```
 E: Unable to locate package libjasper-dev
 ```
 위와 같은 오류가 발생하였을 시 아래의 코드를 통해 설치할 수 있다.
-```
-sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
-sudo apt update
-sudo apt install libjasper1 libjasper-dev
+```makefile
+$ sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
+$ sudo apt update
+$ sudo apt install libjasper1 libjasper-dev
 ```
 
-빌드를 하는데 필요한 패키지를 설치한 다음에는 OpenCV 4.0.1을 빌드하기 위한 코드 파일들이 받아야 한다. 
+본격적으로 설치를 진행하기 전에 OpenCV 소스코드를 처리할 개별의 작업폴더를 만들기를 권장한다. 본 예시에서는 작업폴더를 `OpenCV`라고 지정하였다. 그 안에 `wget` 명령어를 통해 OpenCV 설치에 필요한 소스파일들을 한꺼번에 다운로드할 수 있으며, 단 세 줄의 명령어면 된다.
+
+```makefile
+$ mkdir ~/OpenCV
+$ cd ~/OpenCV
+$ wget -O opencv-4.0.1 https://github.com/opencv/opencv/archive/4.0.1.zip \
+-O opencv_contrib-4.0.1 https://github.com/opencv/opencv_contrib/archive/4.0.1.zip \
+-O opencv_extra-4.0.1 https://github.com/opencv/opencv_extra/archive/4.0.1.zip
+```
+
+첫 번째로 다운로드한 `opencv-4.0.1` 파일은 OpenCV 4.0.1를 설치하는 주요 소스코드이며, 두 번째로 다운로드한 `opencv_contrib-4.0.1` 파일은 OpenCV 4.0.1에 추가적인 모듈을 제공하는 부가 소스코드이다. 반면 세 번째 `opencv_extra-4.0.1`은 OpenCV 설치 검증용 파일이 들어있다.
+
+물론 OpenCV는 GitHub.com에 직접 들어가 소스코드를 받을 수 있으나, 아카이브에 들어가지 않는 이상 주어진 소스코드는 지속적으로 업데이트되어 현재는 4.1.0 이상의 버전을 제공한다. 인터넷 브라우저에 직접 들어가서 다운로드 받기를 희망하면 [*OpenCV Release*](https://opencv.org/releases/)에 들어가서 소스코드를 직접 다운로드 받을 수 있다.
+
+OpenCV 주요 소스코드 `opencv-4.0.1` 폴더 안으로 들어가서  `build`라는 설치에 필요한 Makefile 및 프로젝트 파일을 담을 임시 폴더를 생성하고 이동한다.
+
+```makefile
+$ mkdir ~/OpenCV/opencv-4.0.1/build
+$ cd ~/OpenCV/opencv-4.0.1/build
+```
+
+빌드의 첫 번째 단계로 `cmake`를 통해 빌드 파일들을 생성한다. `cmake`와 `make` 차이는 다음과 같다: 
+
+> CUDA 10.0 설치 과정에서는 Makefile을 `make` 명령어를 통해 바로 빌드(build; 소스코드를 컴퓨터에서 실행할 수 있는 독립적 소프트웨어로 변환시키는 절차 혹은 그 결과물)를 하였으나, 이와 달리 OpenCV는 우선 CMakeList.txt를 `cmake` 명령어로 통해 빌드 환경을 구축하고 빌드에 필요한 Makefile을 형성한다.
+>
+> 이렇게 CMake 형식의 빌드는 두 단계를 거쳐서 빌드가 이루어지는데, 이에 대한 장점은 이름에서 힌트를 얻을 수 있듯이 크로스-플랫폼 특징이다(**C**ross-platform **Make**). 일반적인 빌드에 필요한 Make 파일은 시스템 아키텍처(MS 윈도우, 애플, 안드로이드 등)에 의존하므로 서로 다른 플랫폼에서는 마찬가지로 서로 다른 Make 파일이 필요하다. 그러나 CMake가 있으면 시스템 아키텍처와 설정한 시스템 환경을 기반으로 적합한 Make 파일을 생성한다.
 
 ## YOLOv3
