@@ -268,9 +268,9 @@ $ sudo apt install libjasper1 libjasper-dev
 ```makefile
 $ mkdir ~/OpenCV
 $ cd ~/OpenCV
-$ wget -O opencv-4.0.1 https://github.com/opencv/opencv/archive/4.0.1.zip \
--O opencv_contrib-4.0.1 https://github.com/opencv/opencv_contrib/archive/4.0.1.zip \
--O opencv_extra-4.0.1 https://github.com/opencv/opencv_extra/archive/4.0.1.zip
+$ wget -O opencv-4.0.1 https://github.com/opencv/opencv/archive/4.0.1.zip
+$ wget -O opencv_contrib-4.0.1 https://github.com/opencv/opencv_contrib/archive/4.0.1.zip
+$ wget -O opencv_extra-4.0.1 https://github.com/opencv/opencv_extra/archive/4.0.1.zip
 ```
 
 첫 번째로 다운로드한 `opencv-4.0.1` 파일은 OpenCV 4.0.1를 설치하는 주요 소스코드이며, 두 번째로 다운로드한 `opencv_contrib-4.0.1` 파일은 OpenCV 4.0.1에 추가적인 모듈을 제공하는 부가 소스코드이다. 반면 세 번째 `opencv_extra-4.0.1`은 OpenCV 설치 검증용 파일이 들어있다.
@@ -289,5 +289,93 @@ $ cd ~/OpenCV/opencv-4.0.1/build
 > CUDA 10.0 설치 과정에서는 Makefile을 `make` 명령어를 통해 바로 빌드(build; 소스코드를 컴퓨터에서 실행할 수 있는 독립적 소프트웨어로 변환시키는 절차 혹은 그 결과물)를 하였으나, 이와 달리 OpenCV는 우선 CMakeList.txt를 `cmake` 명령어로 통해 빌드 환경을 구축하고 빌드에 필요한 Makefile을 형성한다.
 >
 > 이렇게 CMake 형식의 빌드는 두 단계를 거쳐서 빌드가 이루어지는데, 이에 대한 장점은 이름에서 힌트를 얻을 수 있듯이 크로스-플랫폼 특징이다(**C**ross-platform **Make**). 일반적인 빌드에 필요한 Make 파일은 시스템 아키텍처(MS 윈도우, 애플, 안드로이드 등)에 의존하므로 서로 다른 플랫폼에서는 마찬가지로 서로 다른 Make 파일이 필요하다. 그러나 CMake가 있으면 시스템 아키텍처와 설정한 시스템 환경을 기반으로 적합한 Make 파일을 생성한다.
+
+`cmake` 명령어로 Makefile을 만드는데 설정할 시스템 환경은 다음과 같이 한다.
+
+```makefile
+$ cmake -DCMAKE_BUILD_TYPE=Release \
+-D CMAKE_INSTALL_PREFIX=/user/local \
+-D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-4.0.1/modules/ \
+-D BUILD_DOCS=OFF \
+-D BUILD_TESTS=OFF \
+-D BUILD_PERF_TESTS=OFF \
+-D OPENCV_GENERATE_PKGCONFIG=OFF \
+-D WITH_QT=OFF \
+-D WITH_GTK=ON \
+-D WITH_OPENGL=ON \
+-D WITH_CUDA=ON \
+-D WITH_CUFFT=ON \
+-D WITH_CUBLAS=ON \
+-D WITH_V4L=ON \
+-D WITH_FFMPEG=ON \
+-D WITH_XINE=OFF \
+-D WITH_TBB=ON \
+-D WITH_IPP=ON \
+-D WITH_1394=OFF \
+-D BUILD_EXAMPLES=OFF \
+-D INSTALL_C_EXAMPLEs=ON \
+-D INSTALL_PYTHON_EXAMPLES=ON \
+-D PYTHON2_INCLUDE_DIR=/usr/include/python2.7 \
+-D PYTHON2_PACKAGES_PATH=/usr/lib/python2.7/dist-packages \
+-D PYTHON2_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython2.7.so \
+-D PYTHON2_NUMPY_INCLUDE_DIRS=/usr/lib/python2.7/dist-packages/numpy/core/include/ \
+-D BUILD_opencv_python3=ON \
+-D PYTHON3_EXECUTABLE=usr/bin/python3.6 \
+-D PYTHON3_INCLUDE_DIR=/usr/include/python3.6m \
+-D PYTHON3_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
+-D PYTHON3_NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include/ \
+..
+```
+
+`cmake` 명령어가 처음으로 빈 폴더에서 실행되면 우선적으로 `CMakeCache.txt`를 만든다. 이 안에 `-D` 옵션으로 입력한 설정들이 들어가며 CMake 프로젝트 생성에 기여하게 된다 (예. 환경변수 등). 빌드 옵션들은 `CMakeList.txt`에서 확인할 수 있다.
+
+|            환경설정             | 설명                                                         |
+| :-----------------------------: | ------------------------------------------------------------ |
+|     **`CMAKE_BUILD_TYPE`**      | `Release` 타입: CMake로 시스템 아키텍처에 따라 최대한 최적화하여 정식 빌드 파일들을 생성한다.<br />`Debug` 타입: CMake로 정식 빌드를 만들지 않고, 최적화 없이 빌드를 디버깅한다. 프로그래밍에서의 디버깅과 동일한 개념으로 볼 수 있다. |
+|   **`CMAKE_INSTALL_PREFIX`**    | 기본 CMake 설치 경로이다 (기본값: `/usr/local`).             |
+| **`OPENCV_EXTRA_MODULES_PATH`** | `opencv_contrib` 폴더의 추가모듈 경로를 입력받고 참고하여 빌드를 진행한다. |
+|        **`BUILD_TESTS`**        | OpenCV의 정확성 및 회귀성 시험을 진행할 수 있는 빌드 파일을 생성한다. |
+|     **`BUILD_PERF_TESTS`**      | OpenCV의 성능시험을 진행할 수 있는 빌드 파일을 생성한다.     |
+| **`OPENCV_GENERATE_PKGCONFIG`** | pkg-config 빌드 도구를 위한 .pc 파일을 생성한다 (기본값: OFF); 사용 비권장. |
+|        **`BUILD_DOCS`**         | OpenCV 빌드 규정 문서 생성한다 (기본값: OFF).                |
+
+아래는 영상과 관련된 빌드 옵션이다: V4L (Video4Linux)는 리눅스에서 실시간 영상을 위한 드라이버와 API를 종합적으로 제공한며, FFmpeg는 영상과 오디오, 그리고 그 외의 멀티미디어 파일을 다루는데 사용되는 다양한 소프트웨어 및 라이브러리를 제공한다. Xine은 유닉스-기반 OS (예. 리눅스, 맥OS)를 위한 멀티미디어 플레이어 프로그램이다.
+
+|     환경설정      | 설명                                                      |
+| :---------------: | --------------------------------------------------------- |
+|  **`WITH_V4L`**   | 빌드 시 V4L (Video4Linux) 지원을 포함시킨다 (기본값: ON). |
+| **`WITH_FFMPEG`** | 빌드 시 FFmpeg 지원을 포함시킨다 (기본값: ON).            |
+|  **`WITH_XINE`**  | 빌드 시 Xine 지원을 포함시킨다 (기본값: OFF).             |
+
+아래는 그래픽과 관련된 빌드 옵션이다: QT("cute"라고 읽음)란, GUI 및 다양한 플랫폼에서 동작시킬 수 있는 어플리케이션을 개발하는데 사용된다. GTK도 마찬가지로 GUI 개발에 사용되지만, QT는 완성된 프레임워크를 제공한다면 GTK는 GUI Toolkit를 제공한다. 둘 다 GUI를 지원하지만 QT를 설치하지 않았으므로 GTK 설정으로 유지한다. OpenGL(Open Graphic Library)는 2D 및 3D 벡터 그래픽을 렌더링하는데 사용되는 API를 지원하는 라이브러리이며, GPU와 상호작용하여 동작한다. CUDA 지원 빌드 여부도 존재하며, CUDA를 사용하는 본 프로젝트의 경우에는 CUDA와 관련된 모든 빌드 옵션은 켜두기를 권장한다.
+
+|     환경설정      | 설명                                                         |
+| :---------------: | ------------------------------------------------------------ |
+|   **`WITH_QT`**   | 빌드 시 QT 백엔드 지원을 포함시킨다 (기본값: OFF).           |
+|  **`WITH_GTK`**   | 빌드 시 GTK 지원을 포함시킨다 (기본값: ON).                  |
+| **`WITH_OPENGL`** | 빌드 시 OpenGL(Open Graphic Library) 지원을 포함시킨다 (기본값: OFF). |
+|  **`WITH_CUDA`**  | 빌드 시 NVIDIA CUDA Runtime 지원을 포함시킨다 (기본값: OFF). |
+| **`WITH_CUFFT`**  | 빌드 시 NVIDIA CUDA Fast Fourier Transform (FFT) 라이브러리 지원을 포함시킨다. |
+| **`WITH_CUBLAS`** | 빌드 시 NVIDIA CUDA Basic Linear Algebra Subprogram (BLAS) 라이브러리 지원을 포함시킨다. |
+
+다음은 하드웨어 성능과 관련된 빌드 옵션이다: TBB(Threading Building Blocks)란, 멀티코어 프로세서에서 병렬 컴퓨팅을 위해 인텔에서 개발한 C++ 템플릿 라이브러리이다. 즉, 하나의 컴퓨팅을 작은 단위의 작업으로 나누어서 처리할 수 있도록 한다. 인텔에서 개발한 또다른 멀티스레딩 소프트웨어 라이브러리인 IPP(Integrated Performance Primitives)는 멀티미디어 및 데이터 처리 어플리케이션에 특화되었다. IEEE 1394는 고속통신 및 동기식 실시간 데이터 전송을 위한 직렬 통신 인터페이스 기준을 의미한다. 이는 USB 통신과 비교가 되며, 비록 2.0에 비해서는 전송속도가 빠르지만 3.0부터는 USB가 우위를 차지하였다.
+
+|     환경설정      | 설명                                                         |
+| :---------------: | ------------------------------------------------------------ |
+| **`WITH_TBB`** | 빌드 시 인텔의 TBB 지원을 포함시킨다 (기본값: OFF). |
+| **`WITH_IPP`** | 빌드 시 인텔의 IPP 지원을 포함시킨다 (기본값: OFF). |
+|  **`WITH_1394`**  | 빌드 시 IEEE 1394 지원을 포함시킨다 (기본값: ON). |
+
+다음은 OpenCV 설치 후 점검을 위한 빌드 옵션이다.
+
+|     환경설정      | 설명                                                         |
+| :---------------: | ------------------------------------------------------------ |
+|      **`BUILD_EXAMPLES`**       | OpenCV 예시 전체를 설치한다; C, Python, Android (기본값: OFF). |
+|    **`INSTALL_C_EXAMPLES`**     | C 언어 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
+|  **`INSTALL_PYTHON_EXAMPLES`**  | Python 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
+
+파이썬 경로 설정은 가능하면 전부 다 설정해 주나, 경로가 존재하지 않거나 파일이 존재하지 않은 경우에는 어쩔 수 없이 건너뛰고 존재하는 것만 처리하도록 한다.
+
+명령어의 맨 마지막에 `..`은 상위폴더를 의미한다: 현재 위치한 폴더는 `~/OpenCV/opencv-4.0.1/build`이며 CMakeList.txt 파일은 `~/OpenCV/opencv-4.0.1`에 있기 때문에 상위폴더로 이동한 것이다.
 
 ## YOLOv3
