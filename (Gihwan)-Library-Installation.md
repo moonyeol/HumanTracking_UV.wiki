@@ -300,21 +300,26 @@ $ cmake -DCMAKE_BUILD_TYPE=Release \
 -D BUILD_PERF_TESTS=OFF \
 -D BUILD_TESTS=OFF \
 -D BUILD_DOCS=OFF \
+# GUI and NVIDIA CUDA cache
 -D WITH_QT=OFF \
 -D WITH_GTK=ON \
 -D WITH_OPENGL=ON \
 -D WITH_CUDA=ON \
 -D WITH_CUFFT=ON \
 -D WITH_CUBLAS=ON \
+# Multimedia cache
 -D WITH_V4L=ON \
 -D WITH_FFMPEG=ON \
 -D WITH_XINE=OFF \
+# Hardware acceleration and data transfer cache
 -D WITH_TBB=ON \
 -D WITH_IPP=ON \
 -D WITH_1394=OFF \
+# Install verification cache
 -D BUILD_EXAMPLES=OFF \
 -D INSTALL_C_EXAMPLEs=ON \
 -D INSTALL_PYTHON_EXAMPLES=ON \
+# OpenCV-Python cache
 -D PYTHON_DEFAULT_EXECUTABLE=usr/bin/python3.6 \
 -D PYTHON2_EXECUTABLE=usr/bin/python2.7 \
 -D PYTHON3_EXECUTABLE=usr/bin/python3 \
