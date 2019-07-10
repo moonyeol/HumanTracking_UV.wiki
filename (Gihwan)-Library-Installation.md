@@ -242,7 +242,7 @@ OpenCV 4.0.1를 설치하기 위해 필요한 라이브러리 및 패키지를 �
 ```makefile
 $ sudo apt-get install build-essential
 $ sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
-$ sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libdc1394-22-dev
+$ sudo apt-get install python-dev python3-dev python-numpy python3-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libdc1394-22-dev
 ```
 
 위의 명령어에서 설치한 것은 순서대로 다음과 같다:
@@ -296,10 +296,10 @@ $ cd ~/OpenCV/opencv-4.0.1/build
 $ cmake -DCMAKE_BUILD_TYPE=Release \
 -D CMAKE_INSTALL_PREFIX=/user/local \
 -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-4.0.1/modules/ \
--D BUILD_DOCS=OFF \
--D BUILD_TESTS=OFF \
--D BUILD_PERF_TESTS=OFF \
 -D OPENCV_GENERATE_PKGCONFIG=OFF \
+-D BUILD_PERF_TESTS=OFF \
+-D BUILD_TESTS=OFF \
+-D BUILD_DOCS=OFF \
 -D WITH_QT=OFF \
 -D WITH_GTK=ON \
 -D WITH_OPENGL=ON \
@@ -315,28 +315,30 @@ $ cmake -DCMAKE_BUILD_TYPE=Release \
 -D BUILD_EXAMPLES=OFF \
 -D INSTALL_C_EXAMPLEs=ON \
 -D INSTALL_PYTHON_EXAMPLES=ON \
+-D PYTHON_DEFAULT_EXECUTABLE=usr/bin/python3.6 \
+-D PYTHON2_EXECUTABLE=usr/bin/python2.7 \
+-D PYTHON3_EXECUTABLE=usr/bin/python3 \
 -D PYTHON2_INCLUDE_DIR=/usr/include/python2.7 \
--D PYTHON2_PACKAGES_PATH=/usr/lib/python2.7/dist-packages \
--D PYTHON2_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython2.7.so \
--D PYTHON2_NUMPY_INCLUDE_DIRS=/usr/lib/python2.7/dist-packages/numpy/core/include/ \
--D BUILD_opencv_python3=ON \
--D PYTHON3_EXECUTABLE=usr/bin/python3.6 \
 -D PYTHON3_INCLUDE_DIR=/usr/include/python3.6m \
+-D PYTHON2_PACKAGES_PATH=lib/python2.7/dist-packages \
+-D PYTHON3_PACKAGES_PATH=lib/python3.6/dist-packages \
+-D PYTHON2_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython2.7.so \
 -D PYTHON3_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
+-D PYTHON2_NUMPY_INCLUDE_DIRS=/usr/lib/python2.7/dist-packages/numpy/core/include/ \
 -D PYTHON3_NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include/ \
 ..
 ```
 
-`cmake` 명령어가 처음으로 빈 폴더에서 실행되면 우선적으로 `CMakeCache.txt`를 만든다. 이 안에 `-D` 옵션으로 입력한 설정들이 들어가며 CMake 프로젝트 생성에 기여하게 된다 (예. 환경변수 등). 빌드 옵션들은 `CMakeList.txt`에서 확인할 수 있다.
+`cmake` 명령어가 처음으로 빈 폴더에서 실행되면 우선적으로 `CMakeCache.txt`를 만든다. 이 안에 `-D` 옵션으로 입력한 설정 캐시(cache)들이 들어가며 CMake 프로젝트 생성에 기여하게 된다 (예. 환경변수 등). 빌드 옵션들은 `CMakeList.txt`에서 확인할 수 있다.
 
 |            환경설정             | 설명                                                         |
 | :-----------------------------: | ------------------------------------------------------------ |
 |     **`CMAKE_BUILD_TYPE`**      | `Release` 타입: CMake로 시스템 아키텍처에 따라 최대한 최적화하여 정식 빌드 파일들을 생성한다.<br />`Debug` 타입: CMake로 정식 빌드를 만들지 않고, 최적화 없이 빌드를 디버깅한다. 프로그래밍에서의 디버깅과 동일한 개념으로 볼 수 있다. |
 |   **`CMAKE_INSTALL_PREFIX`**    | 기본 CMake 설치 경로이다 (기본값: `/usr/local`).             |
 | **`OPENCV_EXTRA_MODULES_PATH`** | `opencv_contrib` 폴더의 추가모듈 경로를 입력받고 참고하여 빌드를 진행한다. |
-|        **`BUILD_TESTS`**        | OpenCV의 정확성 및 회귀성 시험을 진행할 수 있는 빌드 파일을 생성한다. |
-|     **`BUILD_PERF_TESTS`**      | OpenCV의 성능시험을 진행할 수 있는 빌드 파일을 생성한다.     |
 | **`OPENCV_GENERATE_PKGCONFIG`** | pkg-config 빌드 도구를 위한 .pc 파일을 생성한다 (기본값: OFF); 사용 비권장. |
+|     **`BUILD_PERF_TESTS`**      | OpenCV의 성능시험을 진행할 수 있는 빌드 파일을 생성한다.     |
+|        **`BUILD_TESTS`**        | OpenCV의 정확성 및 회귀성 시험을 진행할 수 있는 빌드 파일을 생성한다. |
 |        **`BUILD_DOCS`**         | OpenCV 빌드 규정 문서 생성한다 (기본값: OFF).                |
 
 아래는 영상과 관련된 빌드 옵션이다: V4L (Video4Linux)는 리눅스에서 실시간 영상을 위한 드라이버와 API를 종합적으로 제공한며, FFmpeg는 영상과 오디오, 그리고 그 외의 멀티미디어 파일을 다루는데 사용되는 다양한 소프트웨어 및 라이브러리를 제공한다. Xine은 유닉스-기반 OS (예. 리눅스, 맥OS)를 위한 멀티미디어 플레이어 프로그램이다.
@@ -374,8 +376,11 @@ $ cmake -DCMAKE_BUILD_TYPE=Release \
 |    **`INSTALL_C_EXAMPLES`**     | C 언어 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
 |  **`INSTALL_PYTHON_EXAMPLES`**  | Python 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
 
-파이썬 경로 설정은 가능하면 전부 다 설정해 주나, 경로가 존재하지 않거나 파일이 존재하지 않은 경우에는 어쩔 수 없이 건너뛰고 존재하는 것만 처리하도록 한다.
+파이썬 경로 설정은 가능하면 전부 다 설정해 주나, 경로가 존재하지 않거나 파일이 존재하지 않은 경우에는 어쩔 수 없이 건너뛰고 존재하는 것만 처리하도록 한다. 참고로 `PYTHON_INCLUDE_DIR`은 존재하지 않는다.
 
 명령어의 맨 마지막에 `..`은 상위폴더를 의미한다: 현재 위치한 폴더는 `~/OpenCV/opencv-4.0.1/build`이며 CMakeList.txt 파일은 `~/OpenCV/opencv-4.0.1`에 있기 때문에 상위폴더로 이동한 것이다.
+
+터미널에서 명령어를 입력하는 방법 이외에 우분투에서는 CMake를 GUI를 통해 손쉽게 캐시를 선택하고 해제할 수 있도록 우분투 소프트웨어에서 제공한다. 설치하면 `Where is the source code:`란에는 CMake 소스가 있는 `~/OpenCV/opencv-4.0.1`, 그리고 `Where to build the binaries:`란에는 Unix 형식의Make 파일을 생성할 `~/OpenCV/opencv-4.0.1/build`로 경로를 설정한다. 그리고 `Configure` 버튼으로 디버깅하여 필요한대로 캐시 설정을 바꿔준다. 만일 `PYTHON_DEFAULT_EXECUTABLE`과 같이 목록에 없는 캐시는 `Add Entry` 버튼을 눌러 직접 추가할 수 있다. Make 파일을 본격적으로 생성할 준비가 되었으면 `Generate` 버튼을 눌러 생성한다.
+
 
 ## YOLOv3
