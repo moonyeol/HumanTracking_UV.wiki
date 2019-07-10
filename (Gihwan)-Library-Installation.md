@@ -184,7 +184,7 @@ Result = PASS
 2. 시스템에서 사용하고 있는 장치가 맞는지 확인 여부: `Device 0: "GeForce GTX 1070"`
 3. 최종적 샘플 시험 결과: `Result = PASS`
 
-이어서 동일한 경로에서 시스템과 그래픽 장치간 통신이 원활한지 `./bin/x86_64/linux/release/bandwithTest`를 통해 대역폭 시험을 실행한다. 아래는 위와 동일한 시스템 및 그래픽 장치에서의 대역폭 시험 결과를 보여준다.
+이어서 동일한 경로에서 시스템과 그래픽 장치간 통신이 원활한지 `./bin/x86_64/linux/release/bandwidthTest`를 통해 대역폭 시험을 실행한다. 아래는 위와 동일한 시스템 및 그래픽 장치에서의 대역폭 시험 결과를 보여준다.
 
 ```
 [CUDA Bandwidth Test] - Starting...
