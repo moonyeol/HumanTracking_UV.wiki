@@ -376,8 +376,6 @@ $ cmake -DCMAKE_BUILD_TYPE=Release \
 |    **`INSTALL_C_EXAMPLES`**     | C 언어 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
 |  **`INSTALL_PYTHON_EXAMPLES`**  | Python 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
 
-파이썬 경로 설정은 가능하면 전부 다 설정해 주나, 경로가 존재하지 않거나 파일이 존재하지 않은 경우에는 어쩔 수 없이 건너뛰고 존재하는 것만 처리하도록 한다. 참고로 `PYTHON_INCLUDE_DIR`은 존재하지 않는다.
-
 명령어의 맨 마지막에 `..`은 상위폴더를 의미한다: 현재 위치한 폴더는 `~/OpenCV/opencv-4.0.1/build`이며 CMakeList.txt 파일은 `~/OpenCV/opencv-4.0.1`에 있기 때문에 상위폴더로 이동한 것이다.
 
 터미널에서 명령어를 입력하는 방법 이외에 우분투에서는 CMake를 GUI를 통해 손쉽게 캐시를 선택하고 해제할 수 있도록 우분투 소프트웨어에서 제공한다. 설치하면 `Where is the source code:`란에는 CMake 소스가 있는 `~/OpenCV/opencv-4.0.1`, 그리고 `Where to build the binaries:`란에는 Unix 형식의Make 파일을 생성할 `~/OpenCV/opencv-4.0.1/build`로 경로를 설정한다. 그리고 `Configure` 버튼으로 디버깅하여 필요한대로 캐시 설정을 바꿔준다. 만일 `PYTHON_DEFAULT_EXECUTABLE`과 같이 목록에 없는 캐시는 `Add Entry` 버튼을 눌러 직접 추가할 수 있다. Make 파일을 본격적으로 생성할 준비가 되었으면 `Generate` 버튼을 눌러 생성한다.
