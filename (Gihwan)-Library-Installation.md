@@ -321,8 +321,8 @@ CMake가 빈 폴더에 빌드를 시작하면 우선적으로 `CMakeCache.txt`�
 
 터미널에서 명령어를 입력하는 방법 이외에 Ubuntu에서는 CMake를 GUI를 통해 손쉽게 캐시를 선택하고 해제할 수 있도록 Ubuntu Software에서 제공한다. CMake GUI로 빌드를 할 시에는 다음과 같이 설정한다.
 
-* `Where is the source code:` -> `/home/gko95/OpenCV/opencv-4.0.1`
-* `Where to build the binarries:` -> `/home/gko95/OpenCV/opencv-4.0.1/build`
+* `Where is the source code:` -> `/home/<username>/OpenCV/opencv-4.0.1`
+* `Where to build the binarries:` -> `/home/<username>/OpenCV/opencv-4.0.1/build`
 
 `Configure` 버튼을 누르면 Makefile 형식을 지정할 수 있으며, 일반적인 Unix Makefiles로 선택하여 진행한다. 프로그램은 빌드 디버깅으로 필요한대로 캐시 설정을 바꿔준다. 만일 `PYTHON_DEFAULT_EXECUTABLE`과 같이 목록에 없는 캐시는 `Add Entry` 버튼을 눌러 직접 추가한다. Makefile을 본격적으로 생성할 준비가 되었으면 `Generate` 버튼을 눌러 생성한다.
 
@@ -354,7 +354,7 @@ OpenCV 웹사이트에서는 OpenCV가 제대로 설치되었는지 확인하는
 설치 점검 전에 사용될 시험데이터들을 환경변수로 불러와야 한다.
 
 ```makefile
-$ export OPENCV_TEST_DATA_PATH=/home/gko95/OpenCV/opencv_extra-4.0.1/testdata
+$ export OPENCV_TEST_DATA_PATH=/home/<username>/OpenCV/opencv_extra-4.0.1/testdata
 ```
 
 환경변수 추가는 `export` 없이도 할 수 있으나 프로세스에 바로 적용되지 않아 시험이 실패한다고 한다.
@@ -366,6 +366,48 @@ $ ./bin/opencv_test_core
 ```
 
 이 중에서 시험 실패 내용이 `Core_globbing.accuracy`와 연관되었다면 이는 환경변수 설정가 제대로 되지 않은 것이므로 환경변수를 다시 한 번 확인할 필요가 있다.
+
+## OpenCV 4.0.1 실행
+
+설치 검증도 중요하지만, OpenCV는 실질적이면서도 시각적으로 실행되는 것을 확인할 수 있는 유틸리티 프로그램이다. OpenCV를 개발 용도에 맞게 사용할 수 있어야 하며, 본 내용은 기본적인 OpenCV 실행법에 대하여 설명한다. 두 가지의 부문으로 나눌 것이며 전자는 C++, 그리고 후자는 Python3에서의 실행법을 다룬다.
+
+### 실행법: C++
+
+C++ 언어로 작성된 OpenCV 예제코드는 `OpenCV/opencv-4.0.1/samples/cpp` 내에 들어있으며, 그 중에서 본 문서는 얼굴인식인 `facedetect` 파일을 실행을 목표한다. 그러나 아직 프로그래밍 언어로 작성된 .cpp 파일로 존재하며, 실행 가능한 오브젝트 파일로 컴파일 해야 한다.
+
+컴파일을 하는 대표적인 방법으로는 `gcc` 혹은 `g++`이 있다. 이들은 `build-essential` 설치에 이미 포함되어 있어 별도로 설치할 필요가 없다. GNU Compiler Collection으로, 이들은 여러 프로그래밍 언어를 지원해주는 컴파일러 프로그램으로, 전자는 C 및 C++ 언어 컴파일러라면 후자는 C++ 전용 컴파일러인 차이점이 있다.
+
+컴파일을 하기 위해서는 필요한 라이브러리을 가져와야 한다. 이를 충족할 수 있는 게 `pkg-config`라는 프로그램이며, 이전에 설치한 여러 패키지 중 하나에 포함되어 있었다. 그러나 최근 버전의 OpenCV는 빌드 옵션에서 기본적으로 `OPENCV_GENERATE_PKGCONFIG=OFF`로 설정되어 있어 `pkg-config` 지원이 처음부터 꺼져있다. `pkg-config`의 기능이 매우 제한적인 이유로 심지어 해당 옵션 자체가 차후에는 없어질 것으로 보인다(deprecated). 이전 버전의 OpenCV에 익숙한 유저들은 `OPENCV_GENERATE_PKGCONFIG=ON`으로 설정을 변경하여 사용하기를 추천하지만 권장되지 않은 방법이다.
+
+OpenCV에서 대신 CMake를 사용하여 예제코드를 빌드(컴파일 절차 포함)하기를 권장한다. 심지어 CMake를 사용할 수 있도록 `opencv-4.0.1/samples` 경로 안에는 `CMakeList.txt` 파일이 존재한다. 그러므로 우선 해야할 작업은 예제코드를 컴파일 할 수 있는 Makefile을 CMake로 생성해야 한다. 절차적 이해를 돕기위해 `OpenCV/opencv_samples-4.0.1`이란 새로운 폴더에 예제코드를 저장한다.
+
+```makefile
+$ mkdir ~/OpenCV/opencv_samples-4.0.1
+$ cd ~/OpenCV/opencv_samples-4.0.1
+$ cmake ../opencv-4.0.1/samples
+```
+
+혹은 OpenCV GUI를 사용한다면 다음과 같이 경로를 설정한다.
+
+* `Where is the source code:` -> `/home/<username>/OpenCV/opencv-4.0.1/samples`
+* `Where to build the binarries:` -> `/home/<username>/OpenCV/opencv_samples-4.0.1`
+
+이를 통해 `OpenCV/opencv_samples-4.0.1`에는 Makefile 및 컴파일에 필요한 파일들이 함께 생성된다. C++ 예제코드는 `OpenCV/opencv_samples-4.0.1/cpp` 안에 종합적으로 들어있으며, 그 안에는 얼굴인식을 담당하는 `CMakeFiles/example_cpp_facedetect.dir` 파일도 들어있다. Makefile이 있는 `./cpp` 경로로 이동하여 컴파일을 진행한다.
+
+```makefile
+$ cd cpp
+$ make
+```
+
+그러면 `OpenCV/opencv_samples-4.0.1/cpp`에 C++ 예제코드 전체가 실행가능한 코드로 빌드된 것을 확인할 수 있다. 바로 이 파일들을 실행하여 사용하면 되지만, 파일 실행 위치는 주요 소스코드가 있는 `OpenCV/opencv-4.0.1`이어야 한다.
+
+```makefile
+$ cd ../../opencv-4.0.1
+$ cp ../opencv_samples-4.0.1/cpp/example_cpp_facedetect
+$ ./example_cpp_facedetect
+```
+
+웹캠이 장착되어 있은 컴퓨터라면 카메라 화면이 나타나 (인식률은 매우 낮지만) 얼굴을 인식한다.
 
 
 ## YOLOv3
