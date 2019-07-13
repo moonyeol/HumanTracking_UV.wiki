@@ -407,7 +407,14 @@ $ cp ../opencv_samples-4.0.1/cpp/example_cpp_facedetect
 $ ./example_cpp_facedetect
 ```
 
-웹캠이 장착되어 있은 컴퓨터라면 카메라 화면이 나타나 (인식률은 매우 낮지만) 얼굴을 인식한다.
+웹캠이 장착되어 있은 컴퓨터라면 카메라 화면이 나타나 (인식률은 매우 낮지만) 얼굴을 인식한다. 만일 오브젝트 파일을 다른 경로에 저장하면서도 정상적인 작동을 원하면 추가 명령어를 넣어주어야 한다. 예를 들어 `opencv_samples-4.0.1/cpp/example_cpp_facedetect`에서 바로 작동시켜보려고 하자.
+
+```makefile
+$ cd ~
+$ ./OpenCV/opencv_samples-4.0.1/cpp/example_cpp_facedetect --cascade="/home/<username>/OpenCV/opencv-4.0.1/data/haarcascades/haarcascade_frontalface_alt.xml" --nested-cascade="/home/<username>/OpenCV/opencv-4.0.1/data/haarcascades/haarcascade_eye_tree_eyeglasses.xml"
+```
+
+명령어 중에서 `--cascade` 및 `--nested-cascade`는 원래 소스코드에서 입력 데이터를 받을 수 있는 변수 `cascade`와 `nested_cascade`로, `cv::CommandLineParser`에서 확인할 수 있다(그러면 `scale`이란 변수도 존재함을 알 수 있다).
 
 
 ## YOLOv3
