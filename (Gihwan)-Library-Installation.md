@@ -231,12 +231,12 @@ $ sudo apt-get --purge remove "*nvidia*"
 
 .run 확장자로 설치하였을 경우는 삭제 방법이 다르므로 문서를 확인하도록 한다.
 
-## 라이브러리: OpenCV 4.0.1
+## **라이브러리: OpenCV 4.0.1**
 
 ### OpenCV 4.0.1 설치
 
 
-OpenCV 4.0.1에 대한 설치 방법은 [*OpenCV 공식 사이트*](http://docs.opencv.org/4.0.1/d7/d9f/tutorial_linux_install.html)에서도 명시되어 있으나, 본 문서에서는 각 절차에 대한 설명과 해석을 담아 이해를 도울 것이다. 설치는 Ubuntu 10.04을 통해서만 검증되었으므로, Ubuntu 18.04 LTS에도 작동할 수 있으나 일부 설치 과정에서는 문제가 생길 수가 있다. 그러므로 본 문서는 설치 중 발생할 수 있는 오류에 대한 대안과 주의사항을 알려주기 위해 작성되었다.
+OpenCV 4.0.1에 대한 설치 방법은 [*OpenCV 웹사이트*](http://docs.opencv.org/4.0.1/d7/d9f/tutorial_linux_install.html)에서도 명시되어 있으나, 본 문서에서는 각 절차에 대한 설명과 해석을 담아 이해를 도울 것이다. 설치는 Ubuntu 10.04을 통해서만 검증되었으므로, Ubuntu 18.04 LTS에도 작동할 수 있으나 일부 설치 과정에서는 문제가 생길 수가 있다. 그러므로 본 문서는 설치 중 발생할 수 있는 오류에 대한 대안과 주의사항을 알려주기 위해 작성되었다.
 
 OpenCV 4.0.1를 설치하기 위해 필요한 라이브러리 및 패키지를 아래의 명령어를 통해 설치한다.
 ```makefile
@@ -251,44 +251,48 @@ $ sudo apt-get install python-dev python3-dev python-numpy python3-numpy libtbb2
 2. OpenCV를 설치하는데 직접적으로 필요한 라이브러리 및 패키지 설치.
 3. 그 외에 필수요소가 아닌 선택적 설치 요소이며 OpenCV에 사용하는데 유용한 패키지 설치.
 
-공식 사이트에서는 `libjasper-dev` 패키지를 선택적 설치 요소라고 하였으나, 이를 설치하기를 희망하는 유저들은 해당 패키지를 다운로드할 수 없는 문제를 겪게된다. 그 이유는 본 패키지가 Ubuntu 17.0 이상 버전에는 더이상 지원되지 않기 때문이다.
+위의 설치 패키지 목록에는 OpenCV 웹사이트에서 언급하지 않은 `python3-dev` 및 `python3-numpy`가 추가되었으며, 이 패키지들이 있어야 OpenCV 설치를 Python3과 연동시켜 사용할 수 있다. 이 중에서 JasPer 관련 패키지 중 하나인 `libjasper-dev`는 비록 선택적 설치 요소로 되어 있으나, Ubuntu 17.0 이상부터 `sudo apt-get install libjasper`로 설치가 불가해졌다.
 
 ```
 E: Unable to locate package libjasper-dev
 ```
-위와 같은 오류가 발생하였을 시 아래의 코드를 통해 설치할 수 있다.
+해당 JasPer 패키지를 설치하기 위해서는 이전 Ubuntu 버전의 패키지를 통해 설치하는 우회 방법을 적용할 수 있다.
 ```makefile
 $ sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security main"
 $ sudo apt update
 $ sudo apt install libjasper1 libjasper-dev
 ```
 
-본격적으로 설치를 진행하기 전에 OpenCV 소스코드를 처리할 개별의 작업폴더를 만들기를 권장한다. 본 예시에서는 작업폴더를 `OpenCV`라고 지정하였다. 그 안에 `wget` 명령어를 통해 OpenCV 설치에 필요한 소스파일들을 한꺼번에 다운로드할 수 있으며, 단 세 줄의 명령어면 된다.
+본격적으로 설치를 진행하기 전에 OpenCV 소스코드를 처리할 개별의 작업폴더를 만들기를 권장한다. 본 예시에서는 작업폴더를 `OpenCV`라고 지정하였다. 그 안에 `wget` 명령어를 통해 OpenCV 설치에 필요한 소스파일들을 한꺼번에 다운로드할 수 있다.
 
 ```makefile
 $ mkdir ~/OpenCV
 $ cd ~/OpenCV
 $ wget -O opencv-4.0.1 https://github.com/opencv/opencv/archive/4.0.1.zip
-$ wget -O opencv_contrib-4.0.1 https://github.com/opencv/opencv_contrib/archive/4.0.1.zip
+$ wget -O opencv_contrib-4.0.1.https://github.com/opencv/opencv_contrib/archive/4.0.1.zip
 $ wget -O opencv_extra-4.0.1 https://github.com/opencv/opencv_extra/archive/4.0.1.zip
 ```
 
-첫 번째로 다운로드한 `opencv-4.0.1` 파일은 OpenCV 4.0.1를 설치하는 주요 소스코드이며, 두 번째로 다운로드한 `opencv_contrib-4.0.1` 파일은 OpenCV 4.0.1에 추가적인 모듈을 제공하는 부가 소스코드이다. 반면 세 번째 `opencv_extra-4.0.1`은 OpenCV 설치 검증용 파일이 들어있다.
+다운로드한 파일들은 다음과 같다.
 
-물론 OpenCV는 GitHub.com에 직접 들어가 소스코드를 받을 수 있으나, 아카이브에 들어가지 않는 이상 주어진 소스코드는 지속적으로 업데이트되어 현재는 4.1.0 이상의 버전을 제공한다. 인터넷 브라우저에 직접 들어가서 다운로드 받기를 희망하면 [*OpenCV Release*](https://opencv.org/releases/)에 들어가서 소스코드를 직접 다운로드 받을 수 있다.
+* `opencv-4.0.1`: OpenCV 4.0.1를 설치하는 주요 소스코드
+* `opencv_contrib-4.0.1`: OpenCV 4.0.1에 추가적인 모듈을 제공하는 부가 소스코드
+* `opencv_extra-4.0.1`: OpenCV 4.0.1 설치 검증용 파일
 
-OpenCV 주요 소스코드 `opencv-4.0.1` 폴더 안으로 들어가서  `build`라는 설치에 필요한 Makefile 및 프로젝트 파일을 담을 임시 폴더를 생성하고 이동한다.
+OpenCV는 github.com에 직접 들어가 소스코드를 받을 수 있으나, 아카이브에 들어가지 않는 이상 주어진 소스코드는 지속적으로 업데이트되어 현재는 4.1.0 이상의 버전을 제공한다. 인터넷 브라우저에 직접 들어가서 다운로드 받기를 희망하면 [*OpenCV Release*](https://opencv.org/releases/)에 들어가서 소스코드를 직접 다운로드 받을 수 있다.
+
+OpenCV 주요 소스코드 `opencv-4.0.1` 폴더 안에 설치에 필요한 Makefile 및 프로젝트 파일을 담을 임시 폴더 `build`를 생성하고 이동한다.
 
 ```makefile
 $ mkdir ~/OpenCV/opencv-4.0.1/build
 $ cd ~/OpenCV/opencv-4.0.1/build
 ```
 
-빌드의 첫 번째 단계로 `cmake`를 통해 빌드 파일들을 생성한다. `cmake`와 `make` 차이는 다음과 같다: 
+빌드의 첫 번째 단계로 `cmake`를 통해 Makefile 생성한다.
 
-> CUDA 10.0 설치 과정에서는 Makefile을 `make` 명령어를 통해 바로 빌드(build; 소스코드를 컴퓨터에서 실행할 수 있는 독립적 소프트웨어로 변환시키는 절차 혹은 그 결과물)를 하였으나, 이와 달리 OpenCV는 우선 CMakeList.txt를 `cmake` 명령어로 통해 빌드 환경을 구축하고 빌드에 필요한 Makefile을 형성한다.
+> CUDA 10.0 샘플 설치 과정에서는 Makefile이 있어 `make` 명령어를 통해 컴파일하여 바로 빌드(build; 소스코드를 컴퓨터에서 실행할 수 있는 독립적 소프트웨어로 변환시키는 절차 혹은 그 결과물)를 생성하였으나, 이와 달리 OpenCV는 우선 `cmake` 명령어를 통해 빌드 환경을 구축하고 빌드를 생성한다.
 >
-> 이렇게 CMake 형식의 빌드는 두 단계를 거쳐서 빌드가 이루어지는데, 이에 대한 장점은 이름에서 힌트를 얻을 수 있듯이 크로스-플랫폼 특징이다(**C**ross-platform **Make**). 일반적인 빌드에 필요한 Make 파일은 시스템 아키텍처(MS 윈도우, 애플, 안드로이드 등)에 의존하므로 서로 다른 플랫폼에서는 마찬가지로 서로 다른 Make 파일이 필요하다. 그러나 CMake가 있으면 시스템 아키텍처와 설정한 시스템 환경을 기반으로 적합한 Make 파일을 생성한다.
+> 이렇게 CMake이 사용되는 빌드에는 두 단계를 거쳐서 빌드가 이루어지는데, 이에 대한 장점은 이름에서 힌트를 얻을 수 있듯이 크로스-플랫폼 특징이다(**C**ross-platform **Make**). 일반적인 빌드에 필요한 Makefile은 시스템 아키텍처(MS 윈도우, 애플, 안드로이드 등)에 의존하므로 서로 다른 플랫폼에서는 마찬가지로 서로 다른 Makefile이 필요하다. 그러나 CMake가 있으면 시스템 아키텍처와 설정한 시스템 환경을 기반으로 적합한 Makefile을 생성한다.
 
 `cmake` 명령어로 Makefile을 만드는데 설정할 시스템 환경은 다음과 같이 한다.
 
@@ -296,94 +300,71 @@ $ cd ~/OpenCV/opencv-4.0.1/build
 $ cmake -DCMAKE_BUILD_TYPE=Release \
 -D CMAKE_INSTALL_PREFIX=/user/local \
 -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-4.0.1/modules/ \
--D OPENCV_GENERATE_PKGCONFIG=OFF \
--D BUILD_PERF_TESTS=OFF \
--D BUILD_TESTS=OFF \
--D BUILD_DOCS=OFF \
 # GUI and NVIDIA CUDA cache
--D WITH_QT=OFF \
--D WITH_GTK=ON \
 -D WITH_OPENGL=ON \
 -D WITH_CUDA=ON \
 -D WITH_CUFFT=ON \
 -D WITH_CUBLAS=ON \
-# Multimedia cache
--D WITH_V4L=ON \
--D WITH_FFMPEG=ON \
--D WITH_XINE=OFF \
 # Hardware acceleration and data transfer cache
 -D WITH_TBB=ON \
--D WITH_IPP=ON \
--D WITH_1394=OFF \
 # Install verification cache
 -D BUILD_EXAMPLES=OFF \
 -D INSTALL_C_EXAMPLEs=ON \
 -D INSTALL_PYTHON_EXAMPLES=ON \
 # OpenCV-Python cache
 -D PYTHON_DEFAULT_EXECUTABLE=usr/bin/python3.6 \
--D PYTHON2_EXECUTABLE=usr/bin/python2.7 \
--D PYTHON3_EXECUTABLE=usr/bin/python3 \
--D PYTHON2_INCLUDE_DIR=/usr/include/python2.7 \
--D PYTHON3_INCLUDE_DIR=/usr/include/python3.6m \
--D PYTHON2_PACKAGES_PATH=lib/python2.7/dist-packages \
--D PYTHON3_PACKAGES_PATH=lib/python3.6/dist-packages \
--D PYTHON2_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython2.7.so \
--D PYTHON3_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
--D PYTHON2_NUMPY_INCLUDE_DIRS=/usr/lib/python2.7/dist-packages/numpy/core/include/ \
--D PYTHON3_NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include/ \
 ..
 ```
 
-`cmake` 명령어가 처음으로 빈 폴더에서 실행되면 우선적으로 `CMakeCache.txt`를 만든다. 이 안에 `-D` 옵션으로 입력한 설정 캐시(cache)들이 들어가며 CMake 프로젝트 생성에 기여하게 된다 (예. 환경변수 등). 빌드 옵션들은 `CMakeList.txt`에서 확인할 수 있다.
+CMake가 빈 폴더에 빌드를 시작하면 우선적으로 `CMakeCache.txt`를 생성한다. 이 파일 안에 `-D` 옵션으로 입력한 설정 캐시(cache)들이 들어가며 CMake 프로젝트 생성에 기여하게 된다 (예. 환경변수 등). 빌드 옵션들은 `CMakeList.txt`에서 확인할 수 있다.
 
-|            환경설정             | 설명                                                         |
-| :-----------------------------: | ------------------------------------------------------------ |
-|     **`CMAKE_BUILD_TYPE`**      | `Release` 타입: CMake로 시스템 아키텍처에 따라 최대한 최적화하여 정식 빌드 파일들을 생성한다.<br />`Debug` 타입: CMake로 정식 빌드를 만들지 않고, 최적화 없이 빌드를 디버깅한다. 프로그래밍에서의 디버깅과 동일한 개념으로 볼 수 있다. |
-|   **`CMAKE_INSTALL_PREFIX`**    | 기본 CMake 설치 경로이다 (기본값: `/usr/local`).             |
-| **`OPENCV_EXTRA_MODULES_PATH`** | `opencv_contrib` 폴더의 추가모듈 경로를 입력받고 참고하여 빌드를 진행한다. |
-| **`OPENCV_GENERATE_PKGCONFIG`** | pkg-config 빌드 도구를 위한 .pc 파일을 생성한다 (기본값: OFF); 사용 비권장. |
-|     **`BUILD_PERF_TESTS`**      | OpenCV의 성능시험을 진행할 수 있는 빌드 파일을 생성한다.     |
-|        **`BUILD_TESTS`**        | OpenCV의 정확성 및 회귀성 시험을 진행할 수 있는 빌드 파일을 생성한다. |
-|        **`BUILD_DOCS`**         | OpenCV 빌드 규정 문서 생성한다 (기본값: OFF).                |
+터미널에서 명령어를 입력하는 방법 이외에 Ubuntu에서는 CMake를 GUI를 통해 손쉽게 캐시를 선택하고 해제할 수 있도록 Ubuntu Software에서 제공한다. CMake GUI로 빌드를 할 시에는 다음과 같이 설정한다.
 
-아래는 영상과 관련된 빌드 옵션이다: V4L (Video4Linux)는 리눅스에서 실시간 영상을 위한 드라이버와 API를 종합적으로 제공한며, FFmpeg는 영상과 오디오, 그리고 그 외의 멀티미디어 파일을 다루는데 사용되는 다양한 소프트웨어 및 라이브러리를 제공한다. Xine은 유닉스-기반 OS (예. 리눅스, 맥OS)를 위한 멀티미디어 플레이어 프로그램이다.
+* `Where is the source code:` -> `/home/gko95/OpenCV/opencv-4.0.1`
+* `Where to build the binarries:` -> `/home/gko95/OpenCV/opencv-4.0.1/build`
 
-|     환경설정      | 설명                                                      |
-| :---------------: | --------------------------------------------------------- |
-|  **`WITH_V4L`**   | 빌드 시 V4L (Video4Linux) 지원을 포함시킨다 (기본값: ON). |
-| **`WITH_FFMPEG`** | 빌드 시 FFmpeg 지원을 포함시킨다 (기본값: ON).            |
-|  **`WITH_XINE`**  | 빌드 시 Xine 지원을 포함시킨다 (기본값: OFF).             |
+`Configure` 버튼을 누르면 Makefile 형식을 지정할 수 있으며, 일반적인 Unix Makefiles로 선택하여 진행한다. 프로그램은 빌드 디버깅으로 필요한대로 캐시 설정을 바꿔준다. 만일 `PYTHON_DEFAULT_EXECUTABLE`과 같이 목록에 없는 캐시는 `Add Entry` 버튼을 눌러 직접 추가한다. Makefile을 본격적으로 생성할 준비가 되었으면 `Generate` 버튼을 눌러 생성한다.
 
-아래는 그래픽과 관련된 빌드 옵션이다: QT("cute"라고 읽음)란, GUI 및 다양한 플랫폼에서 동작시킬 수 있는 어플리케이션을 개발하는데 사용된다. GTK도 마찬가지로 GUI 개발에 사용되지만, QT는 완성된 프레임워크를 제공한다면 GTK는 GUI Toolkit를 제공한다. 둘 다 GUI를 지원하지만 QT를 설치하지 않았으므로 GTK 설정으로 유지한다. OpenGL(Open Graphic Library)는 2D 및 3D 벡터 그래픽을 렌더링하는데 사용되는 API를 지원하는 라이브러리이며, GPU와 상호작용하여 동작한다. CUDA 지원 빌드 여부도 존재하며, CUDA를 사용하는 본 프로젝트의 경우에는 CUDA와 관련된 모든 빌드 옵션은 켜두기를 권장한다.
+CMake를 통해 적합한 Makefile을 생성하였으면 컴파일을 시작한다. Makefile로 빌드를 생성하는 방법은 CUDA Toolkit 10.0 샘플 설치와 동일한 방법으로 `make` 명령어를 사용하면 되지만, OpenCV는 빌드를 여러 개의 스레드로 나누어 작업하는 것을 권장한다. 분할 작업으로 빠른 컴파일 처리를 위해 본 컴퓨터의 CPU 코어 개수는 아래의 명령어로 확인할 수 있다.
 
-|     환경설정      | 설명                                                         |
-| :---------------: | ------------------------------------------------------------ |
-|   **`WITH_QT`**   | 빌드 시 QT 백엔드 지원을 포함시킨다 (기본값: OFF).           |
-|  **`WITH_GTK`**   | 빌드 시 GTK 지원을 포함시킨다 (기본값: ON).                  |
-| **`WITH_OPENGL`** | 빌드 시 OpenGL(Open Graphic Library) 지원을 포함시킨다 (기본값: OFF). |
-|  **`WITH_CUDA`**  | 빌드 시 NVIDIA CUDA Runtime 지원을 포함시킨다 (기본값: OFF). |
-| **`WITH_CUFFT`**  | 빌드 시 NVIDIA CUDA Fast Fourier Transform (FFT) 라이브러리 지원을 포함시킨다. |
-| **`WITH_CUBLAS`** | 빌드 시 NVIDIA CUDA Basic Linear Algebra Subprogram (BLAS) 라이브러리 지원을 포함시킨다. |
+```makefile
+$ nproc --all
+```
 
-다음은 하드웨어 성능과 관련된 빌드 옵션이다: TBB(Threading Building Blocks)란, 멀티코어 프로세서에서 병렬 컴퓨팅을 위해 인텔에서 개발한 C++ 템플릿 라이브러리이다. 즉, 하나의 컴퓨팅을 작은 단위의 작업으로 나누어서 처리할 수 있도록 한다. 인텔에서 개발한 또다른 멀티스레딩 소프트웨어 라이브러리인 IPP(Integrated Performance Primitives)는 멀티미디어 및 데이터 처리 어플리케이션에 특화되었다. IEEE 1394는 고속통신 및 동기식 실시간 데이터 전송을 위한 직렬 통신 인터페이스 기준을 의미한다. 이는 USB 통신과 비교가 되며, 비록 2.0에 비해서는 전송속도가 빠르지만 3.0부터는 USB가 우위를 차지하였다.
+본 컴퓨터는 코어 개수가 8개 이상으로 나왔으므로 작업을 7개로 분할시켜 컴파일을 진행한다.
 
-|     환경설정      | 설명                                                         |
-| :---------------: | ------------------------------------------------------------ |
-| **`WITH_TBB`** | 빌드 시 인텔의 TBB 지원을 포함시킨다 (기본값: OFF). |
-| **`WITH_IPP`** | 빌드 시 인텔의 IPP 지원을 포함시킨다 (기본값: OFF). |
-|  **`WITH_1394`**  | 빌드 시 IEEE 1394 지원을 포함시킨다 (기본값: ON). |
+```makefile
+$ cd ~/OpenCV/opencv-4.0.1/build
+$ make -j7
+```
 
-다음은 OpenCV 설치 후 점검을 위한 빌드 옵션이다.
+컴파일은 OpenCV에 사용되는 수많은 라이브러리들이 `~/OpenCV/opencv-4.0.1/build`에 생성되었으나 아직 리눅스에 적용 가능하도록 설치되지 않았다. 아마 `cmake_install.cmake`가 라이브러리 설치를 담당하는 파일로 추정되며, 캐시에서 설정하였던 `/usr/local` 경로로 라이브러리들이 설치된다.
 
-|     환경설정      | 설명                                                         |
-| :---------------: | ------------------------------------------------------------ |
-|      **`BUILD_EXAMPLES`**       | OpenCV 예시 전체를 설치한다; C, Python, Android (기본값: OFF). |
-|    **`INSTALL_C_EXAMPLES`**     | C 언어 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
-|  **`INSTALL_PYTHON_EXAMPLES`**  | Python 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
+```makefile
+$ sudo make install
+```
 
-명령어의 맨 마지막에 `..`은 상위폴더를 의미한다: 현재 위치한 폴더는 `~/OpenCV/opencv-4.0.1/build`이며 CMakeList.txt 파일은 `~/OpenCV/opencv-4.0.1`에 있기 때문에 상위폴더로 이동한 것이다.
+라이브러리 설치 경로가 현재 작업 중이 폴더와 전혀 별개인 것을 보면 알 수 있듯이, `build` 파일 전체적으로는 아무런 수정사항이 없다. 
 
-터미널에서 명령어를 입력하는 방법 이외에 우분투에서는 CMake를 GUI를 통해 손쉽게 캐시를 선택하고 해제할 수 있도록 우분투 소프트웨어에서 제공한다. 설치하면 `Where is the source code:`란에는 CMake 소스가 있는 `~/OpenCV/opencv-4.0.1`, 그리고 `Where to build the binaries:`란에는 Unix 형식의Make 파일을 생성할 `~/OpenCV/opencv-4.0.1/build`로 경로를 설정한다. 그리고 `Configure` 버튼으로 디버깅하여 필요한대로 캐시 설정을 바꿔준다. 만일 `PYTHON_DEFAULT_EXECUTABLE`과 같이 목록에 없는 캐시는 `Add Entry` 버튼을 눌러 직접 추가할 수 있다. Make 파일을 본격적으로 생성할 준비가 되었으면 `Generate` 버튼을 눌러 생성한다.
+### OpenCV 4.0.1 검증
+
+OpenCV 웹사이트에서는 OpenCV가 제대로 설치되었는지 확인하는 절차를 설명한다. 설치 절차에서 받은 세 개의 파일 중에서 `opencv_extra-4.0.1` 파일이 여기에서 사용된다. 설치 점검을 위해서는 CMake 단계에서 반드시 `BUILD_TEST=ON`으로 옵션을 설정해야 한다. 설정하지 않을 시, `opencv_test_core`이라는 파일이 생성되지 않아 설치 점검이 불가능하다.
+
+설치 점검 전에 사용될 시험데이터들을 환경변수로 불러와야 한다.
+
+```makefile
+$ export OPENCV_TEST_DATA_PATH=/home/gko95/OpenCV/opencv_extra-4.0.1/testdata
+```
+
+환경변수 추가는 `export` 없이도 할 수 있으나 프로세스에 바로 적용되지 않아 시험이 실패한다고 한다.
+
+점검 시험에 필요한 파일 위치는 `opencv-4.0.1/build/bin/opencv_test_core`에 있다.
+
+```makefile
+$ ./bin/opencv_test_core
+```
+
+이 중에서 시험 실패 내용이 `Core_globbing.accuracy`와 연관되었다면 이는 환경변수 설정가 제대로 되지 않은 것이므로 환경변수를 다시 한 번 확인할 필요가 있다.
 
 
 ## YOLOv3
