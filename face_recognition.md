@@ -1,4 +1,5 @@
 ### part1
+비디오를 사용하여 얼굴을 캡쳐한다.
 ```python
 import cv2
 import numpy as np
@@ -39,8 +40,15 @@ while True:
         print("Face not Found")
         pass
 
+    if cv2.waitKey(1)==13 or count==100: #캡쳐할 사진 갯수(학습 데이터)
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+print('Colleting Samples Complete!!!')
 ```
 ### part2
+faces 파일로부터 data를 가져와 학습시킨다.
 ```python
 import cv2
 import numpy as np
@@ -69,6 +77,7 @@ print("Model Training Complete!!!!!")
 
 ```
 ### part3
+얼굴 인식
 ```python
 import cv2
 import numpy as np
