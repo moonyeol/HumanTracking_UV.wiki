@@ -668,3 +668,5 @@ $ ./darknet imtest data/eagle.jpg
 ```makefile
 $ sudo ldconfig
 ```
+
+이를 마무리로 Darknet 프레임워크는 정상적으로 실행될 것이다.
