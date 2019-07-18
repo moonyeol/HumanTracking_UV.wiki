@@ -52,5 +52,5 @@ include "opencv2/quality/qualitybase.hpp"
 
 source : https://stackoverflow.com/questions/52353883/opencv-installation-error-no-such-file-or-directory-pyopencv-generated-include
 
-###CUDA 10.0
+### CUDA 10.0
 https://www.pytorials.com/how-to-install-tensorflow-gpu-with-cuda-10-0-for-python-on-ubuntu/
