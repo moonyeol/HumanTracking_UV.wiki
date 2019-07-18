@@ -226,7 +226,7 @@ $ sudo apt-get --purge remove "*cublas*" "cuda*"
 $ sudo apt-get --purge remove "*nvidia*"
 ```
 
-.run 확장자로 설치하였을 경우는 삭제 방법이 다르므로 문서를 확인하도록 한다
+.run 확장자로 설치하였을 경우는 삭제 방법이 다르므로 문서를 확인하도록 한다.
 
 # **라이브러리: OpenCV 4.0.1**
 
