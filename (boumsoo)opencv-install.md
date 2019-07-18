@@ -54,3 +54,6 @@ source : https://stackoverflow.com/questions/52353883/opencv-installation-error-
 
 ### CUDA 10.0
 https://www.pytorials.com/how-to-install-tensorflow-gpu-with-cuda-10-0-for-python-on-ubuntu/
+
+### cudnn 7.4.1
+https://hwiyong.tistory.com/86
