@@ -1,16 +1,12 @@
-
-# 하드웨어 및 소프트웨어
-
-* NVIDIA Jetson Nano
-  * Sandisk microSDXC Extreme 64 GB U3 Class-10 A2 V30
-
-# 라이브러리: CUDA 10.0
+# **라이브러리: CUDA 10.0**
 
 본 내용은 CUDA 10.0을 설치, 검증, 그리고 제거하는 정석 절차를 설명한다.
 
 ## CUDA 10.0 설치
 
 CUDA를 설치하기 전에 전체적으로 리눅스 시스템에 설정해 주어야 할 것이 있다: 바로 BIOS에서 Secure Boot를 비활성화시키는 거다. Secure Boot가 그래픽 카드에 접속하는데 필요한 커널에 제약을 걸어버리기 때문에 정상적인 사용을 위해서는 Secure Boot를 비활성화 해야 한다.
+
+> *참조: [NVIDIA Forum: NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver](https://devtalk.nvidia.com/default/topic/1045353/linux/nvidia-smi-has-failed-because-it-couldn-t-communicate-with-the-nvidia-driver/)*
 
 Secure Boot 비활성화 이후, CUDA 10.0을 설치하기 전에 학습에 사용할 컴퓨터가 CUDA를 사용할 수 있는 여건이 되는지 확인해야 한다. 점검 사항은 GPU의 CUDA, 지원가능 리눅스 체계, GCC 설치 여부, 그리고 커널 버전 호환성을 확인한다. 본 내용은 [*NVIDIA CUDA Installation Guide for Linux (리눅스를 위한 NVIDIA CUDA 사전설치 점검사항)*](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#pre-installation-actions)을 참조하였다.
 
@@ -74,7 +70,7 @@ Secure Boot 비활성화 이후, CUDA 10.0을 설치하기 전에 학습에 사�
 
 위의 점검사항이 모두 확인되었으며 CUDA 설치가 가능하다고 판단될 시, [*CUDA Toolkit 10.0 Archive*](https://developer.nvidia.com/cuda-10.0-download-archive) 웹페이지에서 안내하는 절차를 그대로 이행한다. 아래는 .deb 확장장 (network) 방식을 채택하여 설치하였으며, .run 확장자는 다루지 않았다.
 
-```
+```makefile
 $ sudo dpkg -i cuda-repo-ubuntu1804_10.0.130-1_amd64.deb
 $ sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/7fa2af80.pub
 $ sudo apt-get update
@@ -85,7 +81,7 @@ $ sudo apt-get install cuda-10-0
 
 위의 절차를 정상적으로 마쳤으면 CUDA 10.0 Toolkit 및 그래픽 드라이버가 설치되었을 거다. CUDA 10.0이 제대로 설치되었는지 확인하기 위해서는 아래의 명령어로 확인한다:
 
-```
+```makefile
 $ cat /usr/local/cuda/version.txt
 ```
 
@@ -94,6 +90,8 @@ $ cat /usr/local/cuda/version.txt
 POWER9 문서 내용은 무시하면 되며, 이에 대한 설명은 아래와 같다.
 
 > NVIDIA에서 제공한 CUDA 설치 문서에서는 POWER9은 설치 이후에 반드시 점검해야 하는 사항이라고 설명한다. 심지어 POWER9 요소를 처리하지 않을 시 CUDA 드라이버는 실행되지 않는다고 하지만, POWER9는 간단히 설명하자면 IBM에서 제작한 고성능 *서버용* CPU이다. 심지어 대부분 사용자들은 자신들이 사용하는 CPU가 POWER9인지도 모르는 상황에서 NVIDIA가 거의 포괄적으로 일반화하여 반드시 작업하라거 설명한 것은 NVIDIA의 문서작성에 문제가 있음을 지적한다.
+>
+> *참조: [NVIDIA Forum: Power9 for Ubuntu16.04](https://devtalk.nvidia.com/default/topic/1028338/power9-for-ubuntu16-04/)*
 
 ## CUDA 10.0 검증
 
@@ -117,7 +115,7 @@ CUDA Toolkit를 설치하는 과정에서 그래픽 드라이버도 같이 설�
 $ cat /proc/driver/nvidia/version
 ```
 
-위의 명령어가 작동하지 않으면 Secure Boot가 활성화되어 있음을 의심해야 한다. BIOS에 들어가 제대로 꺼져있는지 확인하며, CUDA 및 그래픽 드라이버 재설치는 필요없다.
+위의 명령어가 작동하지 않으면 리눅스를 재부팅을 해본다. 그래도 여전히 문제가 생기면 Secure Boot가 활성화되어 있음을 의심해야 한다. BIOS에 들어가 제대로 꺼져있는지 확인하며, CUDA 및 그래픽 드라이버 재설치는 필요없다.
 
 CUDA 및 그래픽 드라이버 버전을 확인한 것으로 설치가 제대로 되었으며, 컴퓨터에서 정상 작동한다는 보장을 할 수 없다. Ubuntu 18.04.02 LTS 기준으로 CUDA를 설치하면 `/usr/local/cuda-10.0/samples`에 CUDA 샘플을 돌릴 수 있는 파일들이 존재한다. 이들을 `~/NVIDIA_CUDA-10.0_Samples` 경로로 복사하여 빌드를 한다.
 
@@ -228,7 +226,7 @@ $ sudo apt-get --purge remove "*cublas*" "cuda*"
 $ sudo apt-get --purge remove "*nvidia*"
 ```
 
-.run 확장자로 설치하였을 경우는 삭제 방법이 다르므로 문서를 확인하도록 한다.
+.run 확장자로 설치하였을 경우는 삭제 방법이 다르므로 문서를 확인하도록 한다
 
 # **라이브러리: OpenCV 4.0.1**
 
@@ -263,6 +261,8 @@ $ sudo add-apt-repository "deb http://security.ubuntu.com/ubuntu xenial-security
 $ sudo apt update
 $ sudo apt install libjasper1 libjasper-dev
 ```
+
+> *참조: GitHub: OpenCV Issue [#8622](https://github.com/opencv/opencv/issues/8622)*
 
 본격적으로 설치를 진행하기 전에 OpenCV 소스코드를 처리할 개별의 작업폴더를 만들기를 권장한다. 본 예시에서는 작업폴더를 `OpenCV`라고 지정하였다. 그 안에 `wget` 명령어를 통해 OpenCV 설치에 필요한 소스파일들을 한꺼번에 다운로드할 수 있다.
 
@@ -301,23 +301,30 @@ $ cd ~/OpenCV/opencv-4.0.1/build
 $ cmake -DCMAKE_BUILD_TYPE=Release \
 -D CMAKE_INSTALL_PREFIX=/user/local \
 -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-4.0.1/modules/ \
+-D OPENCV_GENERATE_PKGCONFIG=ON \
 # GUI and NVIDIA CUDA cache
 -D WITH_OPENGL=ON \
 -D WITH_CUDA=ON \
 -D WITH_CUFFT=ON \
 -D WITH_CUBLAS=ON \
+-D BUILD_opencv_cudacodec=OFF \
 # Hardware acceleration and data transfer cache
 -D WITH_TBB=ON \
 # Install verification cache
+-D BUILD_JAVA=OFF \
 -D BUILD_EXAMPLES=OFF \
 -D INSTALL_C_EXAMPLEs=ON \
 -D INSTALL_PYTHON_EXAMPLES=ON \
 # OpenCV-Python cache
--D PYTHON_DEFAULT_EXECUTABLE=usr/bin/python3.6 \
+-D PYTHON_DEFAULT_EXECUTABLE=usr/bin/python3 \
 ..
 ```
 
 CMake가 빈 폴더에 빌드를 시작하면 우선적으로 `CMakeCache.txt`를 생성한다. 이 파일 안에 `-D` 옵션으로 입력한 설정 캐시(cache)들이 들어가며 CMake 프로젝트 생성에 기여하게 된다 (예. 환경변수 등). 빌드 옵션들은 `CMakeList.txt`에서 확인할 수 있다.
+
+빌드 캐시 중에서 `-D OPENCV_GENERATE_PKGCONFIG`는 사용이 권장되지 않는 캐시이며 곧 사용되지 않을 캐시이기도 한다. 일부 사용자들은 해당 캐시를 켜야만 OpenCV를 빌드할 수 있다고 하지만, 이는 사실이 아니다. 이에 대한 내용은 *OpenCV 4.0.1 실행 - 실행법: C++*에서 자세히 다뤄질 거다. 그러나 해당 캐시를 켜놓은 이유는 YOLOv3와 관련이 있다.
+
+또한 `BUILD_opencv_cudacodec=OFF` 캐시는 반드시 해제하도록 한다: `nvcuvid.h` 헤더로부터 발생된 오류이며, 해당 헤더는 더이상 사용되지 않는다. 그러므로 빌드가 불가능한 모듈이기에 빌드 선택지에서 제외해야 한다.
 
 터미널에서 명령어를 입력하는 방법 이외에 Ubuntu에서는 CMake를 GUI를 통해 손쉽게 캐시를 선택하고 해제할 수 있도록 Ubuntu Software에서 제공한다. CMake GUI로 빌드를 할 시에는 다음과 같이 설정한다.
 
@@ -339,13 +346,75 @@ $ cd ~/OpenCV/opencv-4.0.1/build
 $ make -j7
 ```
 
+컴파일 도중에 CUDA와 관련되어 다음과 같이 오류가 흔히 나타나는 것을 확인할 수 있다.
+
+```shell
+In file included from /home/gko95/OpenCV/opencv-4.0.1/modules/core/include/opencv2/core/cuda/functional.hpp:50:0,
+                 from /home/gko95/OpenCV/opencv_contrib-4.0.1/modules/cudalegacy/src/cuda/fgd.cu:50:
+/usr/local/cuda/include/device_functions.h:54:2: warning: #warning "device_functions.h is an internal header file and must not be used directly.  This file will be removed in a future CUDA release.  Please use cuda_runtime_api.h or cuda_runtime.h instead." [-Wcpp]
+ #warning "device_functions.h is an internal header file and must not be used directly.  This file will be removed in a future CUDA release.  Please use cuda_runtime_api.h or cuda_runtime.h instead."
+  ^~~~~~~
+```
+
+본 내용을 해석하면 이는 다행이 오류가 아닌 경고문이다. 현재 사용되고 있는 모듈들은 `device_functions.h` 헤더를 사용하고 있는데 이는 차후 CUDA 버전에는 사용되지 않을 것이므로 `cuda_runtime_api.h` 혹은 `cuda_runtime.h` 헤더를 사용할 것은 당부하는 메시지이다. 아직은 `device_functions.h`가 CUDA 디렉토리에 존재하여 오류가 아닌 경고문에 그친거다.
+
 컴파일은 OpenCV에 사용되는 수많은 라이브러리들이 `~/OpenCV/opencv-4.0.1/build`에 생성되었으나 아직 리눅스에 적용 가능하도록 설치되지 않았다. 아마 `cmake_install.cmake`가 라이브러리 설치를 담당하는 파일로 추정되며, 캐시에서 설정하였던 `/usr/local` 경로로 라이브러리들이 설치된다.
 
 ```makefile
 $ sudo make install
 ```
 
-라이브러리 설치 경로가 현재 작업 중이 폴더와 전혀 별개인 것을 보면 알 수 있듯이, `build` 파일 전체적으로는 아무런 수정사항이 없다. 
+라이브러리 설치 경로가 현재 작업 중이 폴더와 전혀 별개인 것을 보면 알 수 있듯이, `build` 파일 전체적으로는 아무런 수정사항이 없다.
+
+### CMake 캐시 목록
+
+아래는 OpenCV 4.0.1의 CMake 빌드 옵션에 대한 설명이며, 전부는 아니지만 눈여겨 볼 필요가 있는 몇 가지를 다룬다.
+
+
+|            환경설정             | 설명                                                         |
+| :-----------------------------: | ------------------------------------------------------------ |
+|     **`CMAKE_BUILD_TYPE`**      | `Release` 타입: CMake로 시스템 아키텍처에 따라 최대한 최적화하여 정식 빌드 파일들을 생성한다.<br />`Debug` 타입: CMake로 정식 빌드를 만들지 않고, 최적화 없이 빌드를 디버깅한다. 프로그래밍에서의 디버깅과 동일한 개념으로 볼 수 있다. |
+|   **`CMAKE_INSTALL_PREFIX`**    | 기본 CMake 설치 경로이다 (기본값: `/usr/local`).             |
+| **`OPENCV_EXTRA_MODULES_PATH`** | `opencv_contrib` 폴더의 추가모듈 경로를 입력받고 참고하여 빌드를 진행한다. |
+| **`OPENCV_GENERATE_PKGCONFIG`** | pkg-config 빌드 도구를 위한 .pc 파일을 생성한다 (기본값: OFF); 사용 비권장. |
+|        **`BUILD_DOCS`**         | OpenCV 빌드 규정 문서 생성한다 (기본값: OFF).                |
+
+아래는 영상과 관련된 빌드 옵션이다: V4L (Video4Linux)는 리눅스에서 실시간 영상을 위한 드라이버와 API를 종합적으로 제공한며, FFmpeg는 영상과 오디오, 그리고 그 외의 멀티미디어 파일을 다루는데 사용되는 다양한 소프트웨어 및 라이브러리를 제공한다. Xine은 유닉스-기반 OS (예. 리눅스, 맥OS)를 위한 멀티미디어 플레이어 프로그램이다.
+
+|     환경설정      | 설명                                                      |
+| :---------------: | --------------------------------------------------------- |
+|  **`WITH_V4L`**   | 빌드 시 V4L (Video4Linux) 지원을 포함시킨다 (기본값: ON). |
+| **`WITH_FFMPEG`** | 빌드 시 FFmpeg 지원을 포함시킨다 (기본값: ON).            |
+|  **`WITH_XINE`**  | 빌드 시 Xine 지원을 포함시킨다 (기본값: OFF).             |
+
+아래는 그래픽과 관련된 빌드 옵션이다: QT("cute"라고 읽음)란, GUI 및 다양한 플랫폼에서 동작시킬 수 있는 어플리케이션을 개발하는데 사용된다. GTK도 마찬가지로 GUI 개발에 사용되지만, QT는 완성된 프레임워크를 제공한다면 GTK는 GUI Toolkit를 제공한다. 둘 다 GUI를 지원하지만 QT를 설치하지 않았으므로 GTK 설정으로 유지한다. OpenGL(Open Graphic Library)는 2D 및 3D 벡터 그래픽을 렌더링하는데 사용되는 API를 지원하는 라이브러리이며, GPU와 상호작용하여 동작한다. CUDA 지원 빌드 여부도 존재하며, CUDA를 사용하는 본 프로젝트의 경우에는 CUDA와 관련된 모든 빌드 옵션은 켜두기를 권장한다.
+
+|     환경설정      | 설명                                                         |
+| :---------------: | ------------------------------------------------------------ |
+|   **`WITH_QT`**   | 빌드 시 QT 백엔드 지원을 포함시킨다.                         |
+|  **`WITH_GTK`**   | 빌드 시 GTK 지원을 포함시킨다.                               |
+| **`WITH_OPENGL`** | 빌드 시 OpenGL(Open Graphic Library) 지원을 포함시킨다.      |
+|  **`WITH_CUDA`**  | 빌드 시 NVIDIA CUDA Runtime 지원을 포함시킨다.               |
+| **`WITH_CUFFT`**  | 빌드 시 NVIDIA CUDA Fast Fourier Transform (FFT) 라이브러리 지원을 포함시킨다. |
+| **`WITH_CUBLAS`** | 빌드 시 NVIDIA CUDA Basic Linear Algebra Subprogram (BLAS) 라이브러리 지원을 포함시킨다. |
+
+다음은 하드웨어 성능과 관련된 빌드 옵션이다: TBB(Threading Building Blocks)란, 멀티코어 프로세서에서 병렬 컴퓨팅을 위해 인텔에서 개발한 C++ 템플릿 라이브러리이다. 즉, 하나의 컴퓨팅을 작은 단위의 작업으로 나누어서 처리할 수 있도록 한다. 인텔에서 개발한 또다른 멀티스레딩 소프트웨어 라이브러리인 IPP(Integrated Performance Primitives)는 멀티미디어 및 데이터 처리 어플리케이션에 특화되었다. IEEE 1394는 고속통신 및 동기식 실시간 데이터 전송을 위한 직렬 통신 인터페이스 기준을 의미한다. 이는 USB 통신과 비교가 되며, 비록 2.0에 비해서는 전송속도가 빠르지만 3.0부터는 USB가 우위를 차지하였다.
+
+|    환경설정     | 설명                                                |
+| :-------------: | --------------------------------------------------- |
+| **`WITH_TBB`**  | 빌드 시 인텔의 TBB 지원을 포함시킨다 (기본값: OFF). |
+| **`WITH_IPP`**  | 빌드 시 인텔의 IPP 지원을 포함시킨다 (기본값: OFF). |
+| **`WITH_1394`** | 빌드 시 IEEE 1394 지원을 포함시킨다 (기본값: ON).   |
+
+다음은 OpenCV 설치 후 점검을 위한 빌드 옵션이다.
+
+|           환경설정            | 설명                                                         |
+| :---------------------------: | ------------------------------------------------------------ |
+|     **`BUILD_EXAMPLES`**      | OpenCV 예시 전체를 설치한다; C, Python, Android (기본값: OFF). |
+|   **`INSTALL_C_EXAMPLES`**    | C 언어 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
+| **`INSTALL_PYTHON_EXAMPLES`** | Python 기반의 OpenCV 예시 파일들을 함께 설치한다 (기본값: OFF). |
+
+명령어의 맨 마지막에 `..`은 상위폴더를 의미한다: 현재 위치한 폴더는 `~/OpenCV/opencv-4.0.1/build`이며 CMakeList.txt 파일은 `~/OpenCV/opencv-4.0.1`에 있기 때문에 상위폴더로 이동한 것이다.
 
 ## OpenCV 4.0.1 검증
 
@@ -377,7 +446,34 @@ C++ 언어로 작성된 OpenCV 예제코드는 `OpenCV/opencv-4.0.1/samples/cpp`
 
 컴파일을 하는 대표적인 방법으로는 `gcc` 혹은 `g++`이 있다. 이들은 `build-essential` 설치에 이미 포함되어 있어 별도로 설치할 필요가 없다. GNU Compiler Collection으로, 이들은 여러 프로그래밍 언어를 지원해주는 컴파일러 프로그램으로, 전자는 C 및 C++ 언어 컴파일러라면 후자는 C++ 전용 컴파일러인 차이점이 있다.
 
-컴파일을 하기 위해서는 필요한 라이브러리을 가져와야 한다. 이를 충족할 수 있는 게 `pkg-config`라는 프로그램이며, 이전에 설치한 여러 패키지 중 하나에 포함되어 있었다. 그러나 최근 버전의 OpenCV는 빌드 옵션에서 기본적으로 `OPENCV_GENERATE_PKGCONFIG=OFF`로 설정되어 있어 `pkg-config` 지원이 처음부터 꺼져있다. `pkg-config`의 기능이 매우 제한적인 이유로 심지어 해당 옵션 자체가 차후에는 없어질 것으로 보인다(deprecated). 이전 버전의 OpenCV에 익숙한 유저들은 `OPENCV_GENERATE_PKGCONFIG=ON`으로 설정을 변경하여 사용하기를 추천하지만 권장되지 않은 방법이다.
+```makefile
+gcc 'pkg-config --cflags --libs <file_name>'
+```
+
+`pkg-config`를 사용하면 어떠한 OS나 배포판이든 컴파일을 하는데 필요한 라이브러리 및 링크할 라이브러리들을 바로 가져와 컴파일을 더 쉽게 진행할 수 있다. 이는 각 다른 OS 및 배포판이 컴파일 플래그가 각자 다르다는 점을 고려하면 `pkg-config`는 `gcc` 컴파일을 더욱 쉽게 한다.
+
+> `pkg-config`이란, 소프트웨어가 컴파일하는데 필요한 설치된 라이브러리를 조회하는 컴퓨터 프로그램이다. 라이브러리가 설치되면 `.pc` 확장자 파일이 생성된다. 아래는 `libpng` 라이브러리의 `.pc` 파일을 예시로 사용하여 확인하자.
+>
+> ```makefile
+> prefix=/usr/local
+> exec_prefix=${prefix}
+> libdir=${exec_prefix}/lib
+> includedir=${exec_prefix}/include
+> 
+> Name: libpng
+> Description: Loads and saves PNG files
+> Version: 1.2.8
+> Libs: -L${libdir} -lpng12 -lz
+> Cflags: -I${includedir}/libpng12
+> ```
+>
+> 위의 코드는 환경변수이며 `libdir` 및 `includedir`은 각각 `libpng` 라이브러리와 헤더 파일이 위치한 경로를 의미한다. 이름과 버전은 `libpng` 및 `1.2.8`이다. 프로그램이 본 패키지를 사용하는데 있어 추가적으로 컴파일이 필요한 종속 라이브러리 목록을 나열한다. `Cflags`는 반드시 필요한 컴파일러 flag이며, `-I`는 include path 플래그를 의미한다.
+>
+> ​	*여기에서 컴퓨터 용어인 플래그(flag) 값은 함수나 프로세스의 흐름을 제어한다.*
+>
+> `Libs`는 컴파일러 링크 플래그를 담는다. Linker란, 컴퓨터 유틸리티 프로그램으로 컴파일러에서 생성된 하나 이상의 오브젝트 파일들을 하나의 실행파일 혹은 라이브러리 파일 또는 또다른 오브젝트 파일로 만든다.  `-L`는 library path 플래그를 의미하며, `-l`은 라이브러리 이름 플래그이다.
+
+그러나 최근 버전의 OpenCV는 빌드 옵션에서 기본적으로 `OPENCV_GENERATE_PKGCONFIG=OFF`로 설정되어 있어 `pkg-config` 지원이 처음부터 꺼져있다. `pkg-config`의 기능이 매우 제한적인 이유로 심지어 해당 옵션 자체가 차후에는 없어질 것으로 보인다(deprecated). 이전 버전의 OpenCV에 익숙한 유저들은 `OPENCV_GENERATE_PKGCONFIG=ON`으로 설정을 변경하여 사용하기를 추천하지만 권장되지 않은 방법이다.
 
 OpenCV에서 대신 CMake를 사용하여 예제코드를 빌드(컴파일 절차 포함)하기를 권장한다. 심지어 CMake를 사용할 수 있도록 `opencv-4.0.1/samples` 경로 안에는 `CMakeList.txt` 파일이 존재한다. 그러므로 우선 해야할 작업은 예제코드를 컴파일 할 수 있는 Makefile을 CMake로 생성해야 한다. 절차적 이해를 돕기위해 `OpenCV/opencv_samples-4.0.1`이란 새로운 폴더에 예제코드를 저장한다.
 
@@ -399,22 +495,176 @@ $ cd cpp
 $ make
 ```
 
-그러면 `OpenCV/opencv_samples-4.0.1/cpp`에 C++ 예제코드 전체가 실행가능한 코드로 빌드된 것을 확인할 수 있다. 바로 이 파일들을 실행하여 사용하면 되지만, 파일 실행 위치는 주요 소스코드가 있는 `OpenCV/opencv-4.0.1`이어야 한다.
+그러면 `OpenCV/opencv_samples-4.0.1/cpp`에 C++ 예제코드 전체가 실행가능한 오브젝트 파일로 빌드된 것을 확인할 수 있다. 바로 이 파일들을 실행하여 사용하면 되지만, 실행 위치는 주요 소스코드가 있는 `OpenCV/opencv-4.0.1`이어야 한다. 이는 얼굴인식에 필요한 리소스들이 `OpenCV/opencv-4.0.1/data` 내에 들어있으며 상대주소가 적용되어있기 때문이다.
 
 ```makefile
 $ cd ../../opencv-4.0.1
-$ cp ../opencv_samples-4.0.1/cpp/example_cpp_facedetect
-$ ./example_cpp_facedetect
+$ ./../opencv_samples-4.0.1/cpp/example_cpp_facedetect
 ```
 
-웹캠이 장착되어 있은 컴퓨터라면 카메라 화면이 나타나 (인식률은 매우 낮지만) 얼굴을 인식한다. 만일 오브젝트 파일을 다른 경로에 저장하면서도 정상적인 작동을 원하면 추가 명령어를 넣어주어야 한다. 예를 들어 `opencv_samples-4.0.1/cpp/example_cpp_facedetect`에서 바로 작동시켜보려고 하자.
+웹캠이 장착되어 있은 컴퓨터라면 카메라 화면이 나타나 (인식률은 매우 낮지만) 얼굴을 인식한다. 만일 오브젝트 파일 실행 위치에 상관하지 않고 정상적인 작동을 원하면 추가 명령어를 넣어주어야 한다. 예를 들어 `/home/<username>`에서 바로 작동시켜보려고 하자.
 
 ```makefile
 $ cd ~
 $ ./OpenCV/opencv_samples-4.0.1/cpp/example_cpp_facedetect --cascade="/home/<username>/OpenCV/opencv-4.0.1/data/haarcascades/haarcascade_frontalface_alt.xml" --nested-cascade="/home/<username>/OpenCV/opencv-4.0.1/data/haarcascades/haarcascade_eye_tree_eyeglasses.xml"
 ```
 
-명령어 중에서 `--cascade` 및 `--nested-cascade`는 원래 소스코드에서 입력 데이터를 받을 수 있는 변수 `cascade`와 `nested_cascade`로, `cv::CommandLineParser`에서 확인할 수 있다(그러면 `scale`이란 변수도 존재함을 알 수 있다).
+명령어 중에서 `--cascade` 및 `--nested-cascade`는 원래 소스코드에서 입력 데이터를 받을 수 있는 변수 `cascade`와 `nested_cascade`로, `cv::CommandLineParser`에서 확인할 수 있다(그러면 `scale`이란 변수도 존재함을 알 수 있다). 바로 이들이 `OpenCV/opencv-4.0.1/data` 내에 위치한 얼굴인식에 필요한 리소스들이다.
 
+### 실행법: Python3
 
-## YOLOv3
+Python3 파일 실행법은 간단하다. 컴파일 작업 필요없이 바로 해당 파일을 바로 실행시키면 된다. 그러기에 CMake 등을 통한 빌드 작업이 불필요하며, 바로 `OpenCV/opencv-4.0.1/samples/python` 안에 있는 파일을 실행하면 된다. 여기에서 얼굴인식인 `facedetect.py` 실행에는 Python3을 통해 실행되어야 한다.
+
+```makefile
+$ cd ~/OpenCV/opencv-4.0.1
+$ python3 /home/<username>/OpenCV/opencv-4.0.1/samples/python/facedetect.py
+```
+
+그러나 본 소스코드는 독립적으로 실행될 수 없으며, 외부 스크립트를 모듈로 가져와 사용하기 때문이다. `facedetect.py`를 사용하기 위해서 필요한 소스코드 파일은 동일한 폴더에 들어있는 `video.py`, `common.py` 그리고 `tst_scene_render.py`이다.
+
+마찬가지로 다른 위치에서 정상적인 실행을 원하며 다음과 같이 변수를 입력해 주어야 한다.
+
+```makefile
+$ python3 /usr/local/share/opencv4/samples/python/facedetect.py --cascade "/usr/local/share/opencv4/haarcascades/haarcascade_frontalface_alt.xml" --nested-cascade "/usr/local/share/opencv4/haarcascades/haarcascade_eye_tree_eyeglasses.xml"
+```
+
+## OpenCV 4.0.1 제거
+
+본 프로젝트는 YOLOv3 학습 모델을 OpenCV에 사용할 수 있도록 하기 위해서는 OpenCV 3.4.2 이상이어야 한다. 그러나 JetPack 4.2는 자동적으로 3.3.1을 설치하는 관계로 새로 설치해야 할 필요가 있다. 그 전에 충돌을 방지하기 위해 JetPack 4.2로부터 설치된 OpenCV 3.3.1을 우선적으로 제거해야 한다.
+
+설치할 때에는 빌드 경로에서 `sudo make install` 명령어를 통해 컴파일로 통해 생성된 라이브러리들을 `/usr/local`에 설치하였다. 설치한 라이브러리들을 제거하기 위해서는 동일한 빌드 경로로 이동하고 아래의 명령어로 OpenCV 라이브러리들을 제거할 수 있다.
+
+```makefile
+$ sudo make uninstall
+```
+
+위의 방법은 빌드 경로를 알고 있을 경우 OpenCV를 제거하는 정석이다. 그러나 NVIDIA JetPack 4.2로부터 설치된 OpenCV는 빌드 경로를 알 수 없어 직접 OpenCV 파일들을 하나씩 찾아서 삭제해야 한다. OpenCV 파일을 전부 찾아 제거하는 터미널 명령어는 다음과 같다.
+
+```
+$ sudo find / -name "*opencv*" -exec rm -i {} \;
+```
+
+만일 탐색한 파일들이 무엇인지 확인하기 위해서는 뒤에 있는 제거 명령어 `-exec rm -i {} \;` 무시하고 입력하면 볼 수 있다.
+
+# 라이브러리: YOLOv3
+
+## YOLOv3 설치
+
+현재까지도 큰 인기와 각광을 받고 있는 물체인식 라이브러리 YOLOv3를 실행시키기 위해서 사용되는 프레임워크가 바로 Darknet이다. YOLOv3를 사용하기 위해서는 Darknet을 우선 설치해야 하므로, 이를 설차하는 방법을 알아보자.
+
+OpenCV와 마찬가지의 이유로, Darknet 전용의 개별 작업경로를 홈 디렉토리에 생성하고, 인터넷에서 Darknet 빌드에 필요한 파일들을 다운로드한다. 다운로드를 마친 파일을 빌드하기 이전까지 과정을 아래의 명령어로 처리한다
+
+```makefile
+$ mkdir ~/Darknet
+$ cd Darknet
+$ git clone https://github.com/pjreddie/darknet.git
+$ cd darknet
+```
+
+빌드를 진행하기 전에 설치한 CUDA와 OpenCV 설정하기 위해 Makefile을 아래와 같이 수정한다.
+
+```makefile
+GPU=1
+CUDNN=0
+OPENCV=1
+OPENMP=0
+DEBUG=0
+```
+
+우선 CUDA와 관련된 `GPU=1` 설정 아래에 빌드를 진행하기 전에는 *CUDA 10.0 검증*에서 사용했던 환경변수를 다시 한 번 넣어주어야 한다. Darknet이 `nvcc` 경로를 찾으려고 하는데 환경변수 없이는 찾을 수가 없기 때문이다. 그 외에는 GPU 설정은 아무런 문제가 없다.
+
+문제는 바로 OpenCV와의 버전 호환성이다. 여기에서 만일 OpenCV 캐시 중 `OPENCV_GENERATE_PKGCONFIG=OFF`로 해제되어 있다면 `.pc` 확장자 파일이 생성되지 않는다. Darknet은 OpenCV가 있는지를 패키지 설정 내용이 들어있는 `.pc` 파일을 통해 확인하나 해당 파일이 존재하지 않으면 OpenCV를 접목시킬 수가 없다. 그러한 이유로 OpenCV 설치에서 `OPENCV_GENERATE_PKGCONFIG=ON` 설정이 필수이다.
+
+그렇지만 아무리 `.pc` 확장자 파일이 있더라도 빌드는 오류와 함께 실패한다. 오류이 내용은 다음과 같다:
+
+```shell
+Package opencv was not found in the pkg-config search path.
+Perhaps you should add the directory containing `opencv.pc'
+to the PKG_CONFIG_PATH environment variable
+No package 'opencv' found
+./src/image_opencv.cpp:5:10: fatal error: opencv2/opencv.hpp: No such file or directory
+ #include "opencv2/opencv.hpp"
+          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+Makefile:86: recipe for target 'obj/image_opencv.o' failed
+make: *** [obj/image_opencv.o] Error 1
+```
+
+다시말해, Darknet은 `opencv.pc`를 찾도록 되어있으나 OpenCV 4.0.1을 설치하면 `opencv4.pc`가 생성되어 찾지를 못하고 있다. 이를 해결하기 위해서는 Makefile 내용 중에서 `pkg-config`가 찾을 파일을 `opencv.pc`에서 `opencv4.pc`로 변경한다.
+
+```makefile
+ifeq ($(OPENCV), 1) 
+COMMON+= -DOPENCV
+CFLAGS+= -DOPENCV
+LDFLAGS+= `pkg-config --libs opencv4` -lstdc++ # Originally `pkg-config --libs opencv`
+COMMON+= `pkg-config --cflags opencv4`         # Originally `pkg-config --cflags opencv`
+endif
+```
+
+하지만 곧 이어 다른 오류가 발생한다.
+
+```shell
+./src/image_opencv.cpp:12:1: error: ‘IplImage’ does not name a type; did you mean ‘image’?
+ IplImage *image_to_ipl(image im)
+ ^~~~~~~~
+ image
+compilation terminated due to -Wfatal-errors.
+Makefile:86: recipe for target 'obj/image_opencv.o' failed
+make: *** [obj/image_opencv.o] Error 1
+```
+
+해당 오류는 OpenCV에서 제공하던 C 언어 API 중 하나인 `IplImage` 구조체 자료형을 더이상 지원하지 않으면서 발생한 문제이다. 이는 `IplImage`에만 극한된 게 아니며 OpenCV가 전체적으로 C 언어 라이브러리에서 C++ 라이브러리로 전환되면서 나타난 현상이다. 이를 해결하기 위해서 사용자는 직접 C 언어 API를 C++ 언어 API인 `cv::Mat`로 변경해주어야 한다.
+
+> *참조: Darknet Issue [#1347](https://github.com/pjreddie/darknet/issues/1347), [#1348](https://github.com/pjreddie/darknet/pull/1348) (문제 및 해결방안)*
+
+이 두 문제를 해결하는 방법으로 [*darknet-fix-opencv-4.patch* 패치](https://gist.github.com/tiagoshibata/f322466e8b31c14a4b98d53bf74e4f6c)를 GitHub에서 찾을 수 있다. 본 패치는 Darknet 빌드를 OpenCV 4 이상의 버전에 적용시킬 수 있도록 하며, 비록 YOLOv3 개발자가 만든 패치가 아니지만 마이크로소프트 직원이 수정한 것으로 충분한 신빙성이 있다.
+
+```makefile
+$ mv darknet-fix-opencv-4.patch ~/Darknet
+$ patch -p1 < ../darknet-fix-opencv-4.patch
+```
+
+여기에서 `-p1`이란, patch 파일에 명시된 경로에서 첫 번째 주소를 제외해서 진행한다는 의미이다. 이해를 돕기 위해 해당 패치 내용을 예시로 본다:
+
+```makefile
+diff --git a/Makefile b/Makefile
+index 63e15e6..c148d4b 100644
+--- a/Makefile
++++ b/Makefile
+@@ -42,8 +42,8 @@ CFLAGS+=$(OPTS)
+ ifeq ($(OPENCV), 1) 
+ COMMON+= -DOPENCV
+ CFLAGS+= -DOPENCV
+-LDFLAGS+= `pkg-config --libs opencv` -lstdc++
+-COMMON+= `pkg-config --cflags opencv` 
++LDFLAGS+= `pkg-config --libs opencv 2> /dev/null || pkg-config --libs opencv4` -lstdc++
++COMMON+= `pkg-config --cflags opencv 2> /dev/null || pkg-config --cflags opencv4`
+ endif
+```
+
+여기에서 `a/Makefile`은 패치 이전의 Makefile이고, `b/Makefile`은 패치 이후의 Makefile이며, 이들 경로의 첫 번째 주소인 `a`와 `b`를 제외하게 된다. 결과적으로, 만일 `~/Darknet/darknet`에서 터미널을 실행하였으면 본 주소는 `~/Darknet/darknet/Makefile`이 되는 셈이다. 다시 말해, `-p1`은 여러 파일 및 하위폴더가 존재하는 파일에 패치를 적용하는데 사용된다.
+
+위의 모든 설정이 완료되었으면 빌드를 시작한다.
+
+```makefile
+$ cd ~/Darknet/darknet
+$ make
+```
+
+컴파일 도중에서 `nvcc` 문제가 발생하였으면 CUDA 10.0 환경변수 설정을 다시 한 번 확인하기를 바란다.
+
+비록 빌드가 완료되었으나 링크와 관련된 설정이 제대로 되어있지 않을 것이다. 아래의 명령어는 여러장의 독수리 사진이 나타나게 하지만, 다음과 같은 오류가 발생할 수 있다:
+
+```makefile
+$ ./darknet imtest data/eagle.jpg
+```
+
+```
+./darknet ./darknet: error while loading shared libraries: libopencv_highgui.so.3.4: cannot open shared object file: No such file or directory
+```
+
+동적 링커 바인딩을 하여 정상적인 실행이 가능하도록 하려면 다음과 같이 [`ldconfig`](http://man7.org/linux/man-pages/man8/ldconfig.8.html) 명령어를 입력한다.
+
+```makefile
+$ sudo ldconfig
+```
