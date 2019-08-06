@@ -269,9 +269,9 @@ $ sudo apt install libjasper1 libjasper-dev
 ```makefile
 $ mkdir ~/OpenCV
 $ cd ~/OpenCV
-$ wget -O opencv-4.0.1 https://github.com/opencv/opencv/archive/4.0.1.zip
-$ wget -O opencv_contrib-4.0.1.https://github.com/opencv/opencv_contrib/archive/4.0.1.zip
-$ wget -O opencv_extra-4.0.1 https://github.com/opencv/opencv_extra/archive/4.0.1.zip
+$ wget -O opencv-4.0.1.zip https://github.com/opencv/opencv/archive/4.0.1.zip
+$ wget -O opencv_contrib-4.0.1.zip https://github.com/opencv/opencv_contrib/archive/4.0.1.zip
+$ wget -O opencv_extra-4.0.1.zip https://github.com/opencv/opencv_extra/archive/4.0.1.zip
 ```
 
 다운로드한 파일들은 다음과 같다.
@@ -313,7 +313,7 @@ $ cmake -DCMAKE_BUILD_TYPE=Release \
 # Install verification cache
 -D BUILD_JAVA=OFF \
 -D BUILD_EXAMPLES=OFF \
--D INSTALL_C_EXAMPLEs=ON \
+-D INSTALL_C_EXAMPLES=ON \
 -D INSTALL_PYTHON_EXAMPLES=ON \
 # OpenCV-Python cache
 -D PYTHON_DEFAULT_EXECUTABLE=usr/bin/python3 \
