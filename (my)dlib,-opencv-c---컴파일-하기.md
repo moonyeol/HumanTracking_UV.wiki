@@ -14,3 +14,6 @@ GPU 사용현황
 ```
 watch nvidia-smi
 ```
+```
+g++ -std=c++11 -O3 -I.. /home/e-on/dlib/dlib/dlib/all/source.cpp -lpthread -lX11 -o test2 test2.cpp $(pkg-config opencv4 --libs --cflags) -std=c++11
+```
