@@ -366,6 +366,12 @@ $ sudo make install
 
 라이브러리 설치 경로가 현재 작업 중이 폴더와 전혀 별개인 것을 보면 알 수 있듯이, `build` 파일 전체적으로는 아무런 수정사항이 없다.
 
+### NVIDIA Jetson Nano에서 OpenCV 4 설치
+
+Jetson Nano does not require to install NVIDIA GPU driver as those are for PCIe graphics driver. Jetson has GPU already integrated as a part of Tegra, thus does not need GPU driver such as "nvidia-driver-430".
+
+Refer to the link [here](https://devtalk.nvidia.com/default/topic/1054949/process-to-install-opencv-4-1-on-nano/).
+
 ### CMake 캐시 목록
 
 아래는 OpenCV 4.0.1의 CMake 빌드 옵션에 대한 설명이며, 전부는 아니지만 눈여겨 볼 필요가 있는 몇 가지를 다룬다.
