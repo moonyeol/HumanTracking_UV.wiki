@@ -35,6 +35,6 @@ $ sudo apt-get install ros-melodic-ros-base
 sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
 ```
 
-This installs ROS package, build (presumably `catkin_make`), and communication library only.
+This installs ROS package, build (presumably catkin for `catkin_make` command), and communication library only.
 
-## `catkin`
+Packages needed to run RPLidar A1 is not included and requires separate installation. Although packages for ROS can be installed using `sudo apt install` command, offical RPLidar website recommend building the package based on the GitHub *[robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)*.
