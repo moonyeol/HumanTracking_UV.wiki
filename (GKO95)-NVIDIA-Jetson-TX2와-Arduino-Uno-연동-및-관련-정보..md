@@ -70,3 +70,6 @@ Before running RPLidar, sourcing `setup.bash` is needed which overlay either ins
 The install space is useful when you are ready to distribute or 'install' the packages in your workspace.
 
 http://wiki.ros.org/catkin/Tutorials/workspace_overlaying
+
+Explanation on sourcing file on every new terminal.
+https://answers.ros.org/question/206876/how-often-do-i-need-to-source-setupbash/
