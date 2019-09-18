@@ -56,11 +56,13 @@ To build the package(s), simply move back to the root of catkin workspace and ex
 cd ~/catkin_ws
 catkin_make
 ```
-Detail information on how `catkin_make` functions is documented on the link [here](http://wiki.ros.org/catkin/commands/catkin_make). In short, it combines `cmake` and `make` into a single command. This creates two directories: `build` and `devel`. As you may have guessed, `build` directory is where the sources (aka. ros packages) are built.
+Detail information on how `catkin_make` functions is documented on the link [here](http://wiki.ros.org/catkin/commands/catkin_make). In short, it combines `cmake` and `make` into a single command. This creates two directories: `build` and `devel`(development). As you may have guessed, `build` directory is where the sources (aka. ros packages) are built.
 
 After the build follows installation. This too works almost like `make install` command but in catkin counterpart.
 ```makefile
 cd ~/catkin_ws
 catkin_make install
 ```
-This will create a file called `install` directory.
+This will create a file called `install` directory. Inside contains `setup.bash`, just like `devel`.
+
+Before running RPLidar, sourcing `setup.bash` is needed which overlay either install or development space onto the environment.
