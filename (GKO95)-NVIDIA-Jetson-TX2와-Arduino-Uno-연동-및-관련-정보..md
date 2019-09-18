@@ -35,5 +35,6 @@ $ sudo apt-get install ros-melodic-ros-base
 sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
 ```
 
+This installs ROS package, build (presumably `catkin_make`), and communication library only.
 
 ## `catkin`
