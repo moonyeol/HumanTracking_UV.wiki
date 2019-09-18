@@ -17,7 +17,7 @@ ROS(Robot Operating System)은 로봇과 같은 다양한 기계적 장치를 �
 The installation has been proven on JetPack 4.2 and is presume to be work fine on JetPack 4.2.2 as well. For an installation of ROS, refer to the eLinux.org which provides information and database related to Linux for embedded system.
 
 Following is the copy of instruction provided by eLinux.org for installing Melodic ROS under JetPack 4.2.
-```
+```makefile
 # enable all Ubuntu packages:
 $ sudo apt-add-repository universe
 $ sudo apt-add-repository multiverse
@@ -37,4 +37,11 @@ sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
 
 This installs ROS package, build (presumably catkin for `catkin_make` command), and communication library only.
 
+## RPLidar Install
+
 Packages needed to run RPLidar A1 is not included and requires separate installation. Although packages for ROS can be installed using `sudo apt install` command, offical RPLidar website recommend building the package based on the GitHub *[robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)*.
+
+Before proceeding, make sure to create directory as follows:
+```makefile
+mkdir -p ~/catkin_ws/src
+```
