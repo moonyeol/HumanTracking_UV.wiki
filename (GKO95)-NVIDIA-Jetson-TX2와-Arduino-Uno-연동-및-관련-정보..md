@@ -13,10 +13,27 @@ echo (value) > /dev/ttyTHS2
 # ROS
 ROS(Robot Operating System)은 로봇과 같은 다양한 기계적 장치를 제어하는데 사용되는 미들웨어(middleware)이다.
 
-## ROS 설치
-본 절차는 JetPack 4.2에 시도하였으며, JetPack 4.2.2에는 시도되지 않았다.
+## ROS Installation
+The installation has been proven on JetPack 4.2 and is presume to be work fine on JetPack 4.2.2 as well. For an installation of ROS, refer to the eLinux.org which provides information and database related to Linux for embedded system.
 
-임베디드 리눅스 위키(eLinux)에는 Jetson에 설치할 수 있는 라이브러리 등을 소개하고 요구사항 및 설치법을 소개한다. ROS 부문에서는 JetPack 4.2는 지원한다고 하였으나, 4.2.2는 잘 모르겠다.
+Following is the copy of instruction provided by eLinux.org for installing Melodic ROS under JetPack 4.2.
+```
+# enable all Ubuntu packages:
+$ sudo apt-add-repository universe
+$ sudo apt-add-repository multiverse
+$ sudo apt-add-repository restricted
+
+# add ROS repository to apt sources
+$ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+$ sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+
+# install ROS Base
+$ sudo apt-get update
+$ sudo apt-get install ros-melodic-ros-base
+
+# add ROS paths to environment
+sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
+```
 
 
 ## `catkin`
