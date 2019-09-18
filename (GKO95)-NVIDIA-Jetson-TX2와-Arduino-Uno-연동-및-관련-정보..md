@@ -63,4 +63,4 @@ After the build follows installation. This too works almost like `make install` 
 cd ~/catkin_ws
 catkin_make install
 ```
-
+This will create a file called `install` directory.
