@@ -68,3 +68,5 @@ This will create a file called `install` directory. Inside contains `setup.bash`
 Before running RPLidar, sourcing `setup.bash` is needed which overlay either install or development space onto the environment. Note you should use either the install space or the devel space, not both at the same time. The devel space is useful when you are developing on the packages in your workspace, because then you don't have to invoke the install target each time, which is particularly useful when developing on Python or when running tests.
 
 The install space is useful when you are ready to distribute or 'install' the packages in your workspace.
+
+http://wiki.ros.org/catkin/Tutorials/workspace_overlaying
