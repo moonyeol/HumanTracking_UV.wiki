@@ -50,3 +50,9 @@ This is very crucial as `catkin_make` command which is used to build the ROS pac
 cd ~/catkin_ws/src
 git clone https://github.com/robopeak/rplidar_ros
 ```
+
+To build the package(s), simply move back to the root of catkin workspace and execute the build command.
+```makefile
+cd ~/catkin_ws
+catkin_make
+```
