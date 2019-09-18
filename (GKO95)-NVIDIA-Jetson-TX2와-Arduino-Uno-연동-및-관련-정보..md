@@ -41,7 +41,12 @@ This installs ROS package, build (presumably catkin for `catkin_make` command), 
 
 Packages needed to run RPLidar A1 is not included and requires separate installation. Although packages for ROS can be installed using `sudo apt install` command, offical RPLidar website recommend building the package based on the GitHub *[robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)*.
 
-Before proceeding, make sure to create directory as follows:
+Before proceeding, make sure to create catkin workspace directory as follows:
 ```makefile
 mkdir -p ~/catkin_ws/src
+```
+This is very crucial as `catkin_make` command which is used to build the ROS packages specifically does not work elsewhere but only at `~/catkin_ws/` if left for default setting. All the ROS packages that needs to be built should be cloned to source directory. For this example:
+```makefile
+cd ~/catkin_ws/src
+git clone https://github.com/robopeak/rplidar_ros
 ```
