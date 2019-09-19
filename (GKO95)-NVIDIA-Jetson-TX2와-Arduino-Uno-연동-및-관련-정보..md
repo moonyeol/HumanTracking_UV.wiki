@@ -56,18 +56,22 @@ cd ~/catkin_ws/src
 git clone https://github.com/robopeak/rplidar_ros
 ```
 
-To build the package(s), simply move back to the root of catkin workspace and execute the build command.
+소스 공간에 들어있는 패키지들을 빌드하기 위해서는 catkin 작업공간으로 돌아가 빌드 명령어를 실행한다.
 ```makefile
 cd ~/catkin_ws
 catkin_make
 ```
-명령어 `catkin_make`가 구체적으로 어떻게 동작하는지는 [여기](http://wiki.ros.org/catkin/commands/catkin_make) 문서에서 확인할 수 있다. 요약하자면, 두 개의 명령어 `cmake`와 `make`를 하나의 명령어로 통합시킨 것으로 볼 수 있다. rplidar_ros를 빌드하였으면 결과적으로 rplidarNode 및 rplidarNodeClient를 빌드하였다고 나타난다. This creates two directories: `build` and `devel`(development). As you may have guessed, `build` directory is where the sources (aka. ros packages) are built.
 
-After the build follows installation. This too works almost like `make install` command but in catkin counterpart.
+명령어 `catkin_make`가 구체적으로 어떻게 동작되는지 [여기](http://wiki.ros.org/catkin/commands/catkin_make) 문서에서 확인할 수 있다. 요약하자면, 두 개의 명령어 `cmake`와 `make`를 하나의 명령어로 통합시킨 것으로 볼 수 있다. rplidar_ros를 빌드하였으면 결과적으로 rplidarNode 및 rplidarNodeClient를 빌드하였다고 나타난다.
+
+본 명령어로 두 개의 경로가 생성된다: 빌드공간 `build` 그리고 개발공간 `devel`이 작업공간에 나타난다. CMake를 해보았으면 알 수 있듯이 빌드공간은 소스공간에 있던 패키지들이 빌드된 곳이다.
+
+CMake에서도 빌드 이후에 ``make install`이란 명령어로 시스템에 설치를 한다. catkin도 마찬가지로 시스템 설치가 필요한데, 이는 아래 명령어를 입력하여 진행한다.
 ```makefile
 cd ~/catkin_ws
 catkin_make install
 ```
+
 This will create a file called `install` directory. Inside contains `setup.bash`, just like `devel`.
 
 Before running RPLidar, sourcing `setup.bash` is needed which overlay either install or development space onto the environment. Note you should use either the install space or the devel space, not both at the same time. The devel space is useful when you are developing on the packages in your workspace because then you don't have to invoke the install target each time, which is particularly useful when developing on Python or when running tests.
