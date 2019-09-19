@@ -14,7 +14,7 @@ echo (value) > /dev/ttyTHS2
 ROS(Robot Operating System)은 로봇과 같은 다양한 기계적 장치를 제어하는데 사용되는 미들웨어(middleware)이다.
 
 ## ROS Installation
-The installation has been proven on JetPack 4.2 and is presume to be work fine on JetPack 4.2.2 as well. For an installation of ROS, refer to the eLinux.org which provides information and database related to Linux for embedded system.
+The installation has been proven on JetPack 4.2 and is presumed to be work fine on JetPack 4.2.2 as well. For installation of ROS, refer to the eLinux.org which provides information and database related to Linux for embedded system.
 
 Following is the copy of instruction provided by eLinux.org for installing Melodic ROS under JetPack 4.2.
 ```makefile
@@ -69,6 +69,56 @@ This will create a file called `install` directory. Inside contains `setup.bash`
 Before running RPLidar, sourcing `setup.bash` is needed which overlay either install or development space onto the environment. Note you should use either the install space or the devel space, not both at the same time. The devel space is useful when you are developing on the packages in your workspace because then you don't have to invoke the install target each time, which is particularly useful when developing on Python or when running tests.
 
 The install space is useful when you are ready to distribute or 'install' the packages in your workspace.
+
+RPLidar A1 activation code and its result:
+```makefile
+$ roslaunch rplidar_ros view_rplidar.launch
+... logging to /home/gko95/.ros/log/a4dc6c52-daa9-11e9-ba2b-6c299583e07d/roslaunch-ubuntu-l-gko95-2398.log
+Checking log directory for disk usage. This may take awhile.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+
+started roslaunch server http://ubuntu-l-gko95:43015/
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: melodic
+ * /rosversion: 1.14.3
+ * /rplidarNode/angle_compensate: True
+ * /rplidarNode/frame_id: laser
+ * /rplidarNode/inverted: False
+ * /rplidarNode/serial_baudrate: 115200
+ * /rplidarNode/serial_port: /dev/ttyUSB0
+
+NODES
+  /
+    rplidarNode (rplidar_ros/rplidarNode)
+    rviz (rviz/rviz)
+
+auto-starting new master
+process[master]: started with pid [2409]
+ROS_MASTER_URI=http://localhost:11311
+
+setting /run_id to a4dc6c52-daa9-11e9-ba2b-6c299583e07d
+process[rosout-1]: started with pid [2424]
+started core service [/rosout]
+process[rplidarNode-2]: started with pid [2429]
+ERROR: cannot launch node of type [rviz/rviz]: rviz
+ROS path [0]=/opt/ros/melodic/share/ros
+ROS path [1]=/home/gko95/catkin_ws/src
+ROS path [2]=/opt/ros/melodic/share
+[ INFO] [1568875776.838766886]: RPLIDAR running on ROS package rplidar_ros. SDK Version:1.9.0
+RPLIDAR S/N: 53919AF0C5E29DD2B6E39DF5D0423116
+[ INFO] [1568875779.348158915]: Firmware Ver: 1.24
+[ INFO] [1568875779.348201830]: Hardware Rev: 5
+[ INFO] [1568875779.349635031]: RPLidar health status : 0
+[ INFO] [1568875779.896687540]: current scan mode: Express, max_distance: 12.0 m, Point number: 4.0K , angle_compensate: 1
+
+```
+
+
 
 http://wiki.ros.org/catkin/Tutorials/workspace_overlaying
 
