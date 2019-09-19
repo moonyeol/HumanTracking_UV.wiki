@@ -36,17 +36,17 @@ $ sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
 $ source ~/.bashrc
 ```
 
-This installs ROS package, build (presumably catkin for `catkin_make` command), and communication library only.
+This installs ROS package, build (presumably, catkin for `catkin_make` command), and communication library only.
 
 ## RPLidar Install
 
-Packages needed to run RPLidar A1 is not included and requires separate installation. Although packages for ROS can be installed using `sudo apt install` command, offical RPLidar website recommend building the package based on the GitHub *[robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)*.
+Packages needed to run RPLidar A1 is not included and requires separate installation. Although packages for ROS can be installed using `sudo apt install` command, official RPLidar website recommend building the package based on the GitHub *[robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)*.
 
 Before proceeding, make sure to create catkin workspace directory as follows:
 ```makefile
 mkdir -p ~/catkin_ws/src
 ```
-This is very crucial as `catkin_make` command which is used to build the ROS packages specifically does not work elsewhere but only at `~/catkin_ws/` if left for default setting. All the ROS packages that needs to be built should be cloned to source directory. For this example:
+This is very crucial as `catkin_make` command which is used to build the ROS packages specifically does not work elsewhere but only at `~/catkin_ws/` if left for the default setting. All the ROS packages that need to be built should be cloned to the source directory. For this example:
 ```makefile
 cd ~/catkin_ws/src
 git clone https://github.com/robopeak/rplidar_ros
@@ -57,7 +57,7 @@ To build the package(s), simply move back to the root of catkin workspace and ex
 cd ~/catkin_ws
 catkin_make
 ```
-Detail information on how `catkin_make` functions is documented on the link [here](http://wiki.ros.org/catkin/commands/catkin_make). In short, it combines `cmake` and `make` into a single command. This creates two directories: `build` and `devel`(development). As you may have guessed, `build` directory is where the sources (aka. ros packages) are built.
+명령어 `catkin_make`가 구체적으로 어떻게 동작하는지는 [여기](http://wiki.ros.org/catkin/commands/catkin_make) 문서에서 확인할 수 있다. 요약하자면, 두 개의 명령어 `cmake`와 `make`를 하나의 명령어로 통합시킨 것으로 볼 수 있다. rplidar_ros를 빌드하였으면 결과적으로 rplidarNode 및 rplidarNodeClient를 빌드하였다고 나타난다. This creates two directories: `build` and `devel`(development). As you may have guessed, `build` directory is where the sources (aka. ros packages) are built.
 
 After the build follows installation. This too works almost like `make install` command but in catkin counterpart.
 ```makefile
@@ -66,7 +66,7 @@ catkin_make install
 ```
 This will create a file called `install` directory. Inside contains `setup.bash`, just like `devel`.
 
-Before running RPLidar, sourcing `setup.bash` is needed which overlay either install or development space onto the environment. Note you should use either the install space or the devel space, not both at the same time. The devel space is useful when you are developing on the packages in your workspace, because then you don't have to invoke the install target each time, which is particularly useful when developing on Python or when running tests.
+Before running RPLidar, sourcing `setup.bash` is needed which overlay either install or development space onto the environment. Note you should use either the install space or the devel space, not both at the same time. The devel space is useful when you are developing on the packages in your workspace because then you don't have to invoke the install target each time, which is particularly useful when developing on Python or when running tests.
 
 The install space is useful when you are ready to distribute or 'install' the packages in your workspace.
 
