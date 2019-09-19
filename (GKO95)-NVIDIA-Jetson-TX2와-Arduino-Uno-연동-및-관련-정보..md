@@ -47,19 +47,19 @@ $ source ~/.bashrc
 
 패키지 설치를 위한 빌드 전에 우선 catkin 작업공간을 생성해야 하는데, 반드시 아래와 같이 생성해야 한다:
 ```makefile
-mkdir -p ~/catkin_ws/src
+$ mkdir -p ~/catkin_ws/src
 ```
 
 기본적으로 설정된 `catkin_make`는 `~/catkin_ws/`에서만 작동을 하게 되어있다. GitHub에서 가져온 소스코드들은 모두 `~/catkin_ws/src` 안에 들어가야한다. 그러므로 GitHub 소스코드는 다음과 같이 넣어준다.
 ```makefile
-cd ~/catkin_ws/src
-git clone https://github.com/robopeak/rplidar_ros
+$ cd ~/catkin_ws/src
+$ git clone https://github.com/robopeak/rplidar_ros
 ```
 
 소스 공간에 들어있는 패키지들을 빌드하기 위해서는 catkin 작업공간으로 돌아가 빌드 명령어를 실행한다.
 ```makefile
-cd ~/catkin_ws
-catkin_make
+$ cd ~/catkin_ws
+$ catkin_make
 ```
 
 명령어 `catkin_make`가 구체적으로 어떻게 동작되는지 [여기](http://wiki.ros.org/catkin/commands/catkin_make) 문서에서 확인할 수 있다. 요약하자면, 두 개의 명령어 `cmake`와 `make`를 하나의 명령어로 통합시킨 것으로 볼 수 있다. rplidar_ros를 빌드하였으면 결과적으로 rplidarNode 및 rplidarNodeClient를 빌드하였다고 나타난다.
@@ -68,8 +68,8 @@ catkin_make
 
 CMake에서도 빌드 이후에 `make install`이란 명령어로 시스템에 설치를 한다. catkin도 마찬가지로 시스템 설치가 필요한데, 이는 아래 명령어를 입력하여 진행한다.
 ```makefile
-cd ~/catkin_ws
-catkin_make install
+$ cd ~/catkin_ws
+$ catkin_make install
 ```
 
 이는 작업공간에 `install`이란 설치공간을 생성한다. 설치공간도 실행 가능한 패키지가 들어있는 곳이지만, 개발공간과 달리 소스코드에 의존하지 않는 완전히 독립적으로 실행되는 완성품 패키지이다.
@@ -81,6 +81,29 @@ $ source ~/catkin_ws/devel/setup.bash
 ```
 
 반대로 완제품에 적용에는 `source ~/catkin_ws/install/setup.bash`로 설치공간의 환경설정을 불러오면 된다. RPLidar로 여러가지 실험하는 개발자들은 개발공간의 파일을 ROS 환경에 얹어쓰도록(overlay) 한다. 다만, 환경설정을 얹히기는 터미널에 극한되므로 새 터미널에서는 다시 명령어를 입력해주어야 한다.
+
+## RPLidar A1 접속
+
+위의 절차를 따랐으면 RPLidar A1은 이제 정상적으로 작동한다. 그러나 직렬통신 문제로 RPLidar의 센서 정보를 받아낼 수가 없어 에러가 나타난다. 이에 대한 해결책은 [여기](https://github.com/robopeak/rplidar_ros/wiki)에서 확인할 수 있으며, 궁극적으로 직렬통신 권한 문제로 발생한 문제이다.
+
+RPLidar A1을 USB를 통해 컴퓨터에 연결을 한 다음, 아래의 명령어를 입력한다. 그러면 최소한 다음과 같은 결과가 나타날 것이다.
+```makefile
+$ ls -l /dev |grep ttyUSB
+crw-rw----  1 root  dialout 188,   0 Sep 20 00:13 ttyUSB0
+```
+
+문제가 되는 부분은 바로 RPLidar가 연결된 `ttyUSB0`가 관리자에게만 읽기 및 쓰기 권한이 부여되어 있어 RPLidar의 정보를 그 외의 일반 사용자로써 받아들일 수 없는 것이다. 이를 해결하기 위해 아래의 명령어로 직렬통신 접속 권한을 변경한다.
+```makefile
+sudo chmod 666 /dev/ttyUSB0
+```
+
+
+
+
+RPLidar A1이 실행되는 것을 시각적으로 확인하기 위해서는 아래의 명령어를 입력한다.
+```makefile
+roslaunch rplidar_ros view_rplidar.launch
+```
 
 RPLidar A1 activation code and its result:
 ```makefile
