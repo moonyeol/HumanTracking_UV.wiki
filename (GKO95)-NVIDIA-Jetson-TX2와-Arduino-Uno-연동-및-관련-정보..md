@@ -45,11 +45,12 @@ $ source ~/.bashrc
 
 추가 패키지가 없는 기본 ROS만 설치하였으므로 RPLidar A1 센서를 구동하기 위해서는 추가적 패키지가 필요하다. 비록 apt 소스를 통해서 설치 가능한 패키지를 확인하면 `ros-melodic-rplidar-ros`가 존재하지만, RPLidar 웹사이트에서는 GitHub의 [robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)에 있는 소스코드로 설치하기를 권장한다.
 
-Before proceeding, make sure to create catkin workspace directory as follows:
+패키지 설치를 위한 빌드 전에 우선 catkin 작업공간을 생성해야 하는데, 반드시 아래와 같이 생성해야 한다:
 ```makefile
 mkdir -p ~/catkin_ws/src
 ```
-This is very crucial as `catkin_make` command which is used to build the ROS packages specifically does not work elsewhere but only at `~/catkin_ws/` if left for the default setting. All the ROS packages that need to be built should be cloned to the source directory. For this example:
+
+기본적으로 설정된 `catkin_make`는 `~/catkin_ws/`에서만 작동을 하게 되어있다. GitHub에서 가져온 소스코드들은 모두 `~/catkin_ws/src` 안에 들어가야한다. 그러므로 GitHub 소스코드는 다음과 같이 넣어준다.
 ```makefile
 cd ~/catkin_ws/src
 git clone https://github.com/robopeak/rplidar_ros
