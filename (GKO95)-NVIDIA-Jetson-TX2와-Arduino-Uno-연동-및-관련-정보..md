@@ -16,7 +16,7 @@ ROS(Robot Operating System)은 로봇과 같은 다양한 기계적 장치를 �
 ## ROS 설치
 본 설치는JetPack 4.2에 검증되었으며, 시도하지 않았지만 JetPack 4.2.2에도 작동될 것으로 보인다. Jetson TX2를 위한 설치는 eLinux.org라는 임베디드 시스템을 위한 리눅스 라이브러리나 프레임워크, 그리고 설치를 위한 요구사항 및 설치방법을 알려주는 사이트에서 확인할 수 있다. Jetson TX2에 대한 내용은 [Jetson Zoo](https://elinux.org/Jetson_Zoo)라는 문서에서 확인할 수 있다.
 
-아래의 코드는 eLinux.org에서 제공하는 JetPack 4.2에서의 ROS 설치 절차이다.
+아래의 코드는 eLinux.org에서 제공하는 JetPack 4.2에서의 Melodic 버전의 ROS 설치 절차이다.
 ```makefile
 # Ubuntu의 모든 패키지 리포지토리 활성화:
 $ sudo apt-add-repository universe
