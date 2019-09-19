@@ -14,7 +14,7 @@ echo (value) > /dev/ttyTHS2
 ROS(Robot Operating System)은 로봇과 같은 다양한 기계적 장치를 제어하는데 사용되는 미들웨어(middleware)이다.
 
 ## ROS 설치
-본 설치는JetPack 4.2에 검증되었으며, 시도하지 않았지만 JetPack 4.2.2에도 작동될 것으로 보인다. Jetson TX2를 위한 설치는 eLinux.org라는 임베디드 시스템을 위한 리눅스 라이브러리나 프레임워크, 그리고 설치를 위한 요구사항 및 설치방법을 알려주는 사이트에서 확인할 수 있다. Jetson TX2에 대한 내용은 [Jetson Zoo](https://elinux.org/Jetson_Zoo)라는 문서에서 확인할 수 있다.
+본 설치는JetPack 4.2에 검증되었으며, 시도하지 않았지만 JetPack 4.2.2에도 작동될 것으로 보인다. Jetson TX2를 위한 설치는 eLinux.org라는 임베디드 시스템을 위한 리눅스 라이브러리나 프레임워크, 그리고 설치를 위한 요구사항 및 설치방법을 알려주는 사이트에서 확인할 수 있다. Jetson TX2에 대한 내용은 [Jetson Zoo](https://elinux.org/Jetson_Zoo#ROS)라는 문서에서 확인할 수 있다.
 
 아래의 코드는 eLinux.org에서 제공하는 JetPack 4.2에서의 Melodic 버전의 ROS 설치 절차이다.
 ```makefile
@@ -32,7 +32,7 @@ $ sudo apt-get update
 $ sudo apt-get install ros-melodic-ros-base
 $ sudo apt install ros-melodic-rviz
 
-# ROS PATH를 환경변수에 추가 및 적용.
+# ROS 환경을 자동적으로 불러오도록 .bashrc에 항목 추가.
 $ sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
 $ source ~/.bashrc
 ```
@@ -64,19 +64,23 @@ catkin_make
 
 명령어 `catkin_make`가 구체적으로 어떻게 동작되는지 [여기](http://wiki.ros.org/catkin/commands/catkin_make) 문서에서 확인할 수 있다. 요약하자면, 두 개의 명령어 `cmake`와 `make`를 하나의 명령어로 통합시킨 것으로 볼 수 있다. rplidar_ros를 빌드하였으면 결과적으로 rplidarNode 및 rplidarNodeClient를 빌드하였다고 나타난다.
 
-본 명령어로 두 개의 경로가 생성된다: 빌드공간 `build` 그리고 개발공간 `devel`이 작업공간에 나타난다. CMake를 해보았으면 알 수 있듯이 빌드공간은 소스공간에 있던 패키지들이 빌드된 곳이다.
+본 명령어로 두 개의 경로가 생성된다: 빌드공간 `build` 그리고 개발공간 `devel`이 작업공간에 나타난다. CMake를 해보았으면 알 수 있듯이 빌드공간은 소스공간에 있던 패키지들이 빌드된 곳으로, 아직 완성된 패키지가 아니다. 반면 개발공간은 실제로 실행 가능한 패키지가 들어있으나 소스공간에 들어있는 소스코드에 의존한다. 그러므로 소스코드가 변경되면 개발공간의 패키지도 영향을 받게 된다.
 
-CMake에서도 빌드 이후에 ``make install`이란 명령어로 시스템에 설치를 한다. catkin도 마찬가지로 시스템 설치가 필요한데, 이는 아래 명령어를 입력하여 진행한다.
+CMake에서도 빌드 이후에 `make install`이란 명령어로 시스템에 설치를 한다. catkin도 마찬가지로 시스템 설치가 필요한데, 이는 아래 명령어를 입력하여 진행한다.
 ```makefile
 cd ~/catkin_ws
 catkin_make install
 ```
 
-This will create a file called `install` directory. Inside contains `setup.bash`, just like `devel`.
+이는 작업공간에 `install`이란 설치공간을 생성한다. 설치공간도 실행 가능한 패키지가 들어있는 곳이지만, 개발공간과 달리 소스코드에 의존하지 않는 완전히 독립적으로 실행되는 완성품 패키지이다.
 
-Before running RPLidar, sourcing `setup.bash` is needed which overlay either install or development space onto the environment. Note you should use either the install space or the devel space, not both at the same time. The devel space is useful when you are developing on the packages in your workspace because then you don't have to invoke the install target each time, which is particularly useful when developing on Python or when running tests.
+최종적으로 `rplidar_ros` 패키지를 사용하려면 기존의 ROS 환경에 패키지 환경을 불러와야 한다. 패키지 환경은 두 경로에서 찾을 수 있는데, 바로 `devel` 개발공간과 `install` 설치공간에 있는 `setup.bash`이다. 하지만 두 파일은 불러오는 패키지가 다르므로 경우에 따라 불러와야 한다. 만일 아직 개발 중이나 시험용으로 사용하기 위해서는 개발환경의 파일을 가져오면 된다.
 
-The install space is useful when you are ready to distribute or 'install' the packages in your workspace.
+```makefile
+$ source ~/catkin_ws/devel/setup.bash
+```
+
+반대로 완제품에 적용하기 위해서는 설치공간에 있는 환경설정을 `source ~/catkin_ws/install/setup.bash`로 불러오면 된다. RPLidar로 여러가지 실험하는 개발자들은 개발공간의 파일을 ROS 환경에 얹어쓰도록(overlay) 한다. 다만, 환경설정을 얹히기는 터미널에 극한되므로 새 터미널에서는 다시 명령어를 입력해주어야 한다.
 
 RPLidar A1 activation code and its result:
 ```makefile
