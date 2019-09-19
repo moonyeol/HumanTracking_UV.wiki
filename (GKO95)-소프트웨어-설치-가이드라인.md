@@ -697,3 +697,8 @@ $ cd build
 $ cmake --build . --config Release
 ```
 
+Install and configure dynamic linking using the following commands:
+```makefile
+sudo make install
+sudo ldconfig
+```
