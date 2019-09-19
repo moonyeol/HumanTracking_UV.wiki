@@ -10,35 +10,36 @@ sudo su
 echo (value) > /dev/ttyTHS2
 ```
 
-# ROS
+# RPLIDAR_ROS
 ROS(Robot Operating System)은 로봇과 같은 다양한 기계적 장치를 제어하는데 사용되는 미들웨어(middleware)이다.
 
-## ROS Installation
-The installation has been proven on JetPack 4.2 and is presumed to be work fine on JetPack 4.2.2 as well. For installation of ROS, refer to the eLinux.org which provides information and database related to Linux for embedded system.
+## ROS 설치
+본 설치는JetPack 4.2에 검증되었으며, 시도하지 않았지만 JetPack 4.2.2에도 작동될 것으로 보인다. Jetson TX2를 위한 설치는 eLinux.org라는 임베디드 시스템을 위한 리눅스 라이브러리나 프레임워크, 그리고 설치를 위한 요구사항 및 설치방법을 알려주는 사이트에서 확인할 수 있다. Jetson TX2에 대한 내용은 [Jetson Zoo](https://elinux.org/Jetson_Zoo)라는 문서에서 확인할 수 있다.
 
-Following is the copy of instruction provided by eLinux.org for installing Melodic ROS under JetPack 4.2.
+아래의 코드는 eLinux.org에서 제공하는 JetPack 4.2에서의 ROS 설치 절차이다.
 ```makefile
-# enable all Ubuntu packages:
+# Ubuntu의 모든 패키지 리포지토리 활성화:
 $ sudo apt-add-repository universe
 $ sudo apt-add-repository multiverse
 $ sudo apt-add-repository restricted
 
-# add ROS repository to apt sources
+# apt 소스에 ROS 리포지토리 추가.
 $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 $ sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
 
-# install ROS Base
+# 기본 ROS 및 rviz(GUI 제공 패키지) 설치.
 $ sudo apt-get update
 $ sudo apt-get install ros-melodic-ros-base
+$ sudo apt install ros-melodic-rviz
 
-# add ROS paths to environment
+# ROS PATH를 환경변수에 추가 및 적용.
 $ sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
 $ source ~/.bashrc
 ```
 
-This installs ROS package, build (presumably, catkin for `catkin_make` command), and communication library only.
+기본 ROS 안에는 ROS 패키지와 `catkin_make` 명령어를 위한 빌드 패키지, 그리고 통신 라이브러리만을 포함한다. RPLidar A1는 2D 맵핑을 하는 센서이므로 시각적 정보를 제공하는 rviz 패키지도 필요한 것이다. 위의 절차를 마쳤으면 ROS에 사용되는 패키지들을 빌드하는데 핵심요소가 되는 `catkin_make` 명령어가 정상적으로 작동한다. 
 
-## RPLidar Install
+## RPLidar 설치
 
 Packages needed to run RPLidar A1 is not included and requires separate installation. Although packages for ROS can be installed using `sudo apt install` command, official RPLidar website recommend building the package based on the GitHub *[robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)*.
 
