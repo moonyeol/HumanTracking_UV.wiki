@@ -80,7 +80,7 @@ catkin_make install
 $ source ~/catkin_ws/devel/setup.bash
 ```
 
-반대로 완제품에 적용하기 위해서는 설치공간에 있는 환경설정을 `source ~/catkin_ws/install/setup.bash`로 불러오면 된다. RPLidar로 여러가지 실험하는 개발자들은 개발공간의 파일을 ROS 환경에 얹어쓰도록(overlay) 한다. 다만, 환경설정을 얹히기는 터미널에 극한되므로 새 터미널에서는 다시 명령어를 입력해주어야 한다.
+반대로 완제품에 적용에는 `source ~/catkin_ws/install/setup.bash`로 설치공간의 환경설정을 불러오면 된다. RPLidar로 여러가지 실험하는 개발자들은 개발공간의 파일을 ROS 환경에 얹어쓰도록(overlay) 한다. 다만, 환경설정을 얹히기는 터미널에 극한되므로 새 터미널에서는 다시 명령어를 입력해주어야 한다.
 
 RPLidar A1 activation code and its result:
 ```makefile
