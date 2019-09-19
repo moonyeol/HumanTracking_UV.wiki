@@ -43,7 +43,7 @@ $ source ~/.bashrc
 
 ## RPLidar 설치
 
-Packages needed to run RPLidar A1 is not included and requires separate installation. Although packages for ROS can be installed using `sudo apt install` command, official RPLidar website recommend building the package based on the GitHub *[robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)*.
+추가 패키지가 없는 기본 ROS만 설치하였으므로 RPLidar A1 센서를 구동하기 위해서는 추가적 패키지가 필요하다. 비록 apt 소스를 통해서 설치 가능한 패키지를 확인하면 `ros-melodic-rplidar-ros`가 존재하지만, RPLidar 웹사이트에서는 GitHub의 [robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)에 있는 소스코드로 설치하기를 권장한다.
 
 Before proceeding, make sure to create catkin workspace directory as follows:
 ```makefile
