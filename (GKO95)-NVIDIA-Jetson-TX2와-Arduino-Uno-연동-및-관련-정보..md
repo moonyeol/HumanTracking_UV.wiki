@@ -41,7 +41,7 @@ $ source ~/.bashrc
 
 위의 절차를 마쳤으면 ROS에 사용되는 패키지들을 빌드하는데 핵심요소가 되는 `catkin_make` 명령어가 정상적으로 작동한다. 
 
-## RPLidar 설치
+## RPLidar A1 패키지 설치
 
 추가 패키지가 없는 기본 ROS만 설치하였으므로 RPLidar A1 센서를 구동하기 위해서는 추가적 패키지가 필요하다. 비록 apt 소스를 통해서 설치 가능한 패키지를 확인하면 `ros-melodic-rplidar-ros`가 존재하지만, RPLidar 웹사이트에서는 GitHub의 [robopeak/rplidar_ros](https://github.com/robopeak/rplidar_ros)에 있는 소스코드로 설치하기를 권장한다.
 
