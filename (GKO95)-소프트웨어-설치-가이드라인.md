@@ -672,3 +672,28 @@ $ sudo ldconfig
 ```
 
 이를 마무리로 Darknet 프레임워크는 정상적으로 실행될 것이다.
+
+# Dlib
+
+## Dlib 설치
+
+No BLAS library found so using dlib's built in BLAS.  However, if you install an optimized BLAS such as OpenBLAS or the Intel MKL your code will run faster.  On Ubuntu you can install OpenBLAS by executing:
+
+```makefile
+$ sudo apt-get install libopenblas-dev liblapack-dev
+```
+
+Clone source code from GitHub:
+```makefile
+$ git clone https://github.com/davisking/dlib
+```
+
+CMake
+
+
+Make using the following command:
+```makefile
+$ cd build
+$ cmake --build . --config Release
+```
+
