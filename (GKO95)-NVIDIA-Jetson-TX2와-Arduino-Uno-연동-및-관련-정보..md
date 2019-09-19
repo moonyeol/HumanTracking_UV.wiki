@@ -37,7 +37,9 @@ $ sudo sh -c 'echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc'
 $ source ~/.bashrc
 ```
 
-기본 ROS 안에는 ROS 패키지와 `catkin_make` 명령어를 위한 빌드 패키지, 그리고 통신 라이브러리만을 포함한다. RPLidar A1는 2D 맵핑을 하는 센서이므로 시각적 정보를 제공하는 rviz 패키지도 필요한 것이다. 위의 절차를 마쳤으면 ROS에 사용되는 패키지들을 빌드하는데 핵심요소가 되는 `catkin_make` 명령어가 정상적으로 작동한다. 
+기본 ROS 안에는 ROS 패키지와 `catkin_make` 명령어를 위한 빌드 패키지, 그리고 통신 라이브러리만을 포함한다. RPLidar A1는 2D 맵핑을 하는 센서이므로 시각적 정보를 제공하는 rviz 패키지도 필요한 것이다. 만일 추가로 설치해야 할 ROS 패키지를 찾으려면 그 목록은 `apt search ros-melodic`로 확인할 수 있다.
+
+위의 절차를 마쳤으면 ROS에 사용되는 패키지들을 빌드하는데 핵심요소가 되는 `catkin_make` 명령어가 정상적으로 작동한다. 
 
 ## RPLidar 설치
 
