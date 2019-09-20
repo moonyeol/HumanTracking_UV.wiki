@@ -94,18 +94,18 @@ crw-rw----  1 root  dialout 188,   0 Sep 20 00:13 ttyUSB0
 
 문제가 되는 부분은 바로 RPLidar가 연결된 `ttyUSB0`가 관리자에게만 읽기 및 쓰기 권한이 부여되어 있어 RPLidar의 정보를 그 외의 일반 사용자로써 받아들일 수 없는 것이다. 이를 해결하기 위해 아래의 명령어로 직렬통신 접속 권한을 변경한다.
 ```makefile
-sudo chmod 666 /dev/ttyUSB0
+$ sudo chmod 666 /dev/ttyUSB0
 ```
 
 RPLidar A1(노드)이 실행되는 것을 시각적으로 확인하기 위해서는 아래의 명령어를 입력한다.
 ```makefile
-roslaunch rplidar_ros view_rplidar.launch
+$ roslaunch rplidar_ros view_rplidar.launch
 ```
 
 만일 RPLidar A1 노드를 실행시키고 이에 대한 극좌표계 값을 클라이언트에서 보고 싶으면 아래의 명령어들을 입력한다.
 ```makefile
-roslaunch rplidar_ros rplidar.launch
-rosrun rplidar_ros rplidarNodeClient
+$ roslaunch rplidar_ros rplidar.launch
+$ rosrun rplidar_ros rplidarNodeClient
 ```
 
 
