@@ -1,5 +1,8 @@
 시리얼 통신 정리(http://neosrtos.com/docs/posix_api/termios.html),(http://forum.falinux.com/zbxe/index.php?document_srl=408456&mid=C_LIB),(http://man7.org/linux/man-pages/man3/termios.3.html)
-tcgetattr(int fildes(터미널 파일 기술자), struct termios *termios_p(터미널 속성을 저장할 주소) )
+tcgetattr(int fildes(터미널 파일 기술자),
+
+
+struct termios *termios_p(터미널 속성을 저장할 주소) )
 
 open()
 O_RDONLY	읽기 전용응로 열기
