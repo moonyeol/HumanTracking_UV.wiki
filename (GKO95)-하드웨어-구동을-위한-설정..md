@@ -97,11 +97,16 @@ crw-rw----  1 root  dialout 188,   0 Sep 20 00:13 ttyUSB0
 sudo chmod 666 /dev/ttyUSB0
 ```
 
-RPLidar A1이 실행되는 것을 시각적으로 확인하기 위해서는 아래의 명령어를 입력한다.
+RPLidar A1(노드)이 실행되는 것을 시각적으로 확인하기 위해서는 아래의 명령어를 입력한다.
 ```makefile
 roslaunch rplidar_ros view_rplidar.launch
 ```
 
+만일 RPLidar A1 노드를 실행시키고 이에 대한 극좌표계 값을 클라이언트에서 보고 싶으면 아래의 명령어들을 입력한다.
+```makefile
+roslaunch rplidar_ros rplidar.launch
+rosrun rplidar_ros rplidarNodeClient
+```
 
 
 
