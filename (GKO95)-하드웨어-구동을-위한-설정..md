@@ -97,65 +97,12 @@ crw-rw----  1 root  dialout 188,   0 Sep 20 00:13 ttyUSB0
 sudo chmod 666 /dev/ttyUSB0
 ```
 
-
-
-
 RPLidar A1이 실행되는 것을 시각적으로 확인하기 위해서는 아래의 명령어를 입력한다.
 ```makefile
 roslaunch rplidar_ros view_rplidar.launch
 ```
 
-RPLidar A1 activation code and its result:
-```makefile
-$ roslaunch rplidar_ros view_rplidar.launch
-... logging to /home/gko95/.ros/log/a4dc6c52-daa9-11e9-ba2b-6c299583e07d/roslaunch-ubuntu-l-gko95-2398.log
-Checking log directory for disk usage. This may take awhile.
-Press Ctrl-C to interrupt
-Done checking log file disk usage. Usage is <1GB.
-
-started roslaunch server http://ubuntu-l-gko95:43015/
-
-SUMMARY
-========
-
-PARAMETERS
- * /rosdistro: melodic
- * /rosversion: 1.14.3
- * /rplidarNode/angle_compensate: True
- * /rplidarNode/frame_id: laser
- * /rplidarNode/inverted: False
- * /rplidarNode/serial_baudrate: 115200
- * /rplidarNode/serial_port: /dev/ttyUSB0
-
-NODES
-  /
-    rplidarNode (rplidar_ros/rplidarNode)
-    rviz (rviz/rviz)
-
-auto-starting new master
-process[master]: started with pid [2409]
-ROS_MASTER_URI=http://localhost:11311
-
-setting /run_id to a4dc6c52-daa9-11e9-ba2b-6c299583e07d
-process[rosout-1]: started with pid [2424]
-started core service [/rosout]
-process[rplidarNode-2]: started with pid [2429]
-ERROR: cannot launch node of type [rviz/rviz]: rviz
-ROS path [0]=/opt/ros/melodic/share/ros
-ROS path [1]=/home/gko95/catkin_ws/src
-ROS path [2]=/opt/ros/melodic/share
-[ INFO] [1568875776.838766886]: RPLIDAR running on ROS package rplidar_ros. SDK Version:1.9.0
-RPLIDAR S/N: 53919AF0C5E29DD2B6E39DF5D0423116
-[ INFO] [1568875779.348158915]: Firmware Ver: 1.24
-[ INFO] [1568875779.348201830]: Hardware Rev: 5
-[ INFO] [1568875779.349635031]: RPLidar health status : 0
-[ INFO] [1568875779.896687540]: current scan mode: Express, max_distance: 12.0 m, Point number: 4.0K , angle_compensate: 1
-
-```
 
 
 
 http://wiki.ros.org/catkin/Tutorials/workspace_overlaying
-
-Explanation on sourcing file on every new terminal.
-https://answers.ros.org/question/206876/how-often-do-i-need-to-source-setupbash/
