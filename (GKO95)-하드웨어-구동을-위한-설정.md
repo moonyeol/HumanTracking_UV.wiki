@@ -108,6 +108,12 @@ $ roslaunch rplidar_ros rplidar.launch
 $ rosrun rplidar_ros rplidarNodeClient
 ```
 
+## RPLidar SDK
 
+RPLidar SDK는 RPLidar 센서를 C++로 프로그래밍 할 수 있도록 하는 소프트웨어 개발 키트이다. 위의 예시는 RPLidar 센서의 측정값만 터미널로 확인하였으나, SDK를 이용하여 측정값을 원하는 형식으로 직접 가공/처리할 수 있다. SDK는 `catkin_make`를 사용하지 않으므로 아무데서나 빌드할 수 있다. 본 문서에서는 `~/RPLidar/`라는 경로에서 진행한다.
 
-http://wiki.ros.org/catkin/Tutorials/workspace_overlaying
+```makefile
+$ mkdir ~/RPLidar
+$ cd RPLidar
+$ git clone https://github.com/Slamtec/rplidar_sdk
+```
