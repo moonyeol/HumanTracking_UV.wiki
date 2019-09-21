@@ -145,6 +145,7 @@ $ make
             "name": "Linux",
             "includePath": [
                 "${workspaceFolder}/**",
+                "/usr/local/include/opencv4",
                 "/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
                 "/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src"
             ],
@@ -172,6 +173,14 @@ $ make
                 "${file}",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",
+
+                // OpenCV4의 pkgconfig를 활성하였을 때 pc 파일을 불러와 사용하는 방법.
+                "$(pkg-config", "opencv4", "--cflag", "--libs)",
+
+                // Dlib의 pc 파일을 불러와 사용하는 방법.
+                "$(pkg-config", "dlib-1", "--cflag" "--libs)",
+
+                // RPLidar를 위해 필요한 헤더 파일 및 라이브러리 불러오는 설정.
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src",
                 "-L/home/gko95/RPLidar/rplidar_sdk/sdk/output/Linux/Release/",
