@@ -173,14 +173,8 @@ $ make
                 "${file}",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",
-
-                // FOR OPENCV4 WITH PKGCONFIG ENABLED.
                 "$(pkg-config", "opencv4", "--cflag", "--libs)",
-
-                // FOR DLIB.
                 "$(pkg-config", "dlib-1", "--cflag" "--libs)",
-
-                // RPLIDAR PATH SETTING TO HEADERS AND LIBRARIES.
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src",
                 "-L/home/gko95/RPLidar/rplidar_sdk/sdk/output/Linux/Release/",
