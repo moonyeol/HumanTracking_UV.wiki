@@ -135,7 +135,7 @@ $ make
 /home/<username>/RPLidar/rplidar_sdk/sdk/output/Linux/Release
 ```
 
-그 외에도 `libpthread.a` 라이브러리도 함께 필요할 수 있으며, 컴파일하여 사용하기 위해서는 `g++`에 추가할 옵션들이 여러가지 생긴다. Visual Studio Code의 기준으로 다음과 같이 설정하였으며, 이 설정을 그대로 사용하려는 분들은 `gko95`를 해당 사용자 이름으로 변경하도록 한다.
+그 외에도 `libpthread.a` 라이브러리도 함께 필요할 수 있으며, 컴파일하여 사용하기 위해서는 `g++`에 추가할 옵션들이 여러가지 생긴다. Visual Studio Code의 기준으로 다음과 같이 설정하였으며, 이 설정을 그대로 사용하려는 분들은 `gko95`를 해당 사용자 이름으로 변경하도록 한다. 또한 [[OpenCV4|(GKO95)-소프트웨어-설치-가이드라인#라이브러리-opencv-401]]와 [[Dlib|(GKO95)-소프트웨어-설치-가이드라인#라이브러리-opencv-401]] 라이브러리가 포함되어 있으므로, 이를 설치하지 않았으면 해당하는 줄은 삭제하여도 된다.
 
 **c_cpp_properties.json**
 ```json
@@ -174,13 +174,13 @@ $ make
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",
 
-                // OpenCV4의 pkgconfig를 활성하였을 때 pc 파일을 불러와 사용하는 방법.
+                // FOR OPENCV4 WITH PKGCONFIG ENABLED.
                 "$(pkg-config", "opencv4", "--cflag", "--libs)",
 
-                // Dlib의 pc 파일을 불러와 사용하는 방법.
+                // FOR DLIB.
                 "$(pkg-config", "dlib-1", "--cflag" "--libs)",
 
-                // RPLidar를 위해 필요한 헤더 파일 및 라이브러리 불러오는 설정.
+                // RPLIDAR PATH SETTING TO HEADERS AND LIBRARIES.
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src",
                 "-L/home/gko95/RPLidar/rplidar_sdk/sdk/output/Linux/Release/",
