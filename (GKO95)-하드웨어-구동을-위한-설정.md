@@ -174,7 +174,8 @@ $ make
                 "${fileDirname}/${fileBasenameNoExtension}",
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src",
-                "-L/home/gko95/RPLidar/rplidar_sdk/sdk/output/Linux/Release/", "-lrplidar_sdk", "-lpthread"
+                "-L/home/gko95/RPLidar/rplidar_sdk/sdk/output/Linux/Release/",
+                "-lrplidar_sdk", "-lpthread"
             ],
             "options": {
                 "cwd": "/usr/bin"
