@@ -673,7 +673,7 @@ $ sudo ldconfig
 
 이를 마무리로 Darknet 프레임워크는 정상적으로 실행될 것이다.
 
-# Dlib
+# 라이브러리: Dlib 19.17
 
 ## Dlib 설치
 
