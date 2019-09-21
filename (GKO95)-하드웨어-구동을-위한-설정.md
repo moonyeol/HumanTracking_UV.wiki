@@ -110,10 +110,81 @@ $ rosrun rplidar_ros rplidarNodeClient
 
 ## RPLidar SDK
 
-RPLidar SDK는 RPLidar 센서를 C++로 프로그래밍 할 수 있도록 하는 소프트웨어 개발 키트이다. 위의 예시는 RPLidar 센서의 측정값만 터미널로 확인하였으나, SDK를 이용하여 측정값을 원하는 형식으로 직접 가공/처리할 수 있다. SDK는 `catkin_make`를 사용하지 않으므로 아무데서나 빌드할 수 있다. 본 문서에서는 `~/RPLidar/`라는 경로에서 진행한다.
+RPLidar SDK는 RPLidar 센서를 C++로 프로그래밍 할 수 있도록 하는 소프트웨어 개발 키트(software development kit)이다. 위의 예시는 RPLidar 센서의 측정값만 터미널로 확인하였으나, SDK를 이용하여 측정값을 원하는 형식으로 직접 가공/처리할 수 있다. 직접 프로그래밍에 활용하여 컴파일하기 위해서는 두 가지의 요구사항이 있다: RPLidar와 관련된 함수를 불러올 (1) 헤더 파일, 그리고 이들을 컴파일하는데 필요한 (2) 라이브러리이다.
 
+SDK는 `catkin_make`를 사용하지 않으므로 아무데서나 빌드할 수 있다. 본 문서에서는 `~/RPLidar`라는 경로에서 진행한다.
 ```makefile
 $ mkdir ~/RPLidar
 $ cd RPLidar
 $ git clone https://github.com/Slamtec/rplidar_sdk
 ```
+
+GitHub로 다운로드 한 리포지토리 자체에 헤더 파일이 존재하지만, 라이브러리는 시스템 환경에 따라 다르므로 따로 생생해야 한다. 이는 리포지토리를 간단히 Make 빌드만으로도 충분하다.
+```makefile
+$ cd ~/RPLidar/rplidar_sdk/sdk
+$ make
+```
+
+최종적으로 헤더 파일들과 정적 라이브러리 `.a`는 아래와 같은 경로에 위치한다:
+```makefile
+// 헤더 파일 경로
+/home/<username>/RPLidar/rplidar_sdk/sdk/sdk/include
+/home/<username>/RPLidar/rplidar_sdk/sdk/sdk/src
+
+// 라이브러리 경로
+/home/<username>/RPLidar/rplidar_sdk/sdk/output/Linux/Release
+```
+
+그 외에도 `libpthread.a` 라이브러리도 함께 필요할 수 있으며, 컴파일하여 사용하기 위해서는 `g++`에 추가할 옵션들이 여러가지 생긴다. Visual Studio Code의 기준으로 다음과 같이 설정하였으며, 이 설정을 그대로 사용하려는 분들은 `gko95`를 해당 사용자 이름으로 변경하도록 한다.
+
+**c_cpp_properties.json**
+```json
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
+                "/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "clang-x64"
+        }
+    ],
+    "version": 4
+}
+```
+
+**task.json**
+```json
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "g++ build active file",
+            "command": "/usr/bin/g++",
+            "args": [
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}",
+                "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
+                "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src",
+                "-L/home/gko95/RPLidar/rplidar_sdk/sdk/output/Linux/Release/", "-lrplidar_sdk", "-lpthread"
+            ],
+            "options": {
+                "cwd": "/usr/bin"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}
+```
+
+설정을 모두 마쳤으면 본격적으로 `#include <rplidar.h>`를 사용할 수 있다.
