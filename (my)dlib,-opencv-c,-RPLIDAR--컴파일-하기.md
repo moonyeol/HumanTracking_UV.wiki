@@ -20,5 +20,5 @@ g++ -std=c++11 -O3 -I.. /home/e-on/dlib/dlib/dlib/all/source.cpp -lpthread -lX11
 ```
 김범수
 ```
-g++ -std=c++11 -O3 -I.. /home/eon/dlib/dlib/all/source.cpp -lpthread -lX11 -o test2 test2.cpp $(pkg-config opencv4 --libs --cflags) -std=c++11
+g++ -std=c++11 -O3 -I.. -I/home/nvidia/RPLidar/rplidar_sdk/sdk/sdk/include -I/home/nvidia/RPLidar/rplidar_sdk/sdk/sdk/src /home/nvidia/dlib/dlib/all/source.cpp -L/home/nvidia/RPLidar/rplidar_sdk/sdk/output/Linux/Release -lrplidar_sdk -lpthread -lX11 -ljpeg -DDLIB_JPEG_SUPPORT -o UGV_LIDAR UGV_LIDAR.cpp $(pkg-config opencv4 --libs --cflags)
 ```
