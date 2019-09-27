@@ -162,6 +162,7 @@ $ make
 
 **task.json**
 ```json
+{
     "version": "2.0.0",
     "tasks": [
         {
@@ -174,7 +175,7 @@ $ make
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",
                 "$(pkg-config", "opencv4", "--cflag", "--libs)",
-                "$(pkg-config", "dlib-1", "--cflag" "--libs)",
+                "$(pkg-config", "dlib-1", "--cflag", "--libs)",
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/include",
                 "-I/home/gko95/RPLidar/rplidar_sdk/sdk/sdk/src",
                 "-L/home/gko95/RPLidar/rplidar_sdk/sdk/output/Linux/Release/",
