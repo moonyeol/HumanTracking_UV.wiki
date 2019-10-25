@@ -1,4 +1,7 @@
-시리얼 통신 정리(http://neosrtos.com/docs/posix_api/termios.html),(http://forum.falinux.com/zbxe/index.php?document_srl=408456&mid=C_LIB),(http://man7.org/linux/man-pages/man3/termios.3.html)
+시리얼 통신 정리
+(http://neosrtos.com/docs/posix_api/termios.html)
+(http://forum.falinux.com/zbxe/index.php?document_srl=408456&mid=C_LIB)
+(http://man7.org/linux/man-pages/man3/termios.3.html)
 
 (https://m.blog.naver.com/PostView.nhn?blogId=dog9230&logNo=35543543&proxyReferer=https%3A%2F%2Fwww.google.com%2F)
 tcgetattr(int fildes(터미널 파일 기술자),
