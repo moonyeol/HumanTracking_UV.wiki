@@ -45,3 +45,5 @@ int FLAGS	파일에 대한 열기 옵션
 반환	int	정상으로 open했다면 파일 디스크립터의 양의 정수 값. 실패하면 -1을 반환
 
 Jetson TX2 Bluetooth : (https://devtalk.nvidia.com/default/topic/1028374/jetson-tx2-bluetooth-device-management/)
+
+Socket : (https://nroses-taek.tistory.com/95)
