@@ -44,4 +44,4 @@ int FLAGS	파일에 대한 열기 옵션
 [, mode_t MODE]	O_CREAT 옵션 사용에 의해 파일이 생성될 때 지정되는 파일 접근 권한
 반환	int	정상으로 open했다면 파일 디스크립터의 양의 정수 값. 실패하면 -1을 반환
 
-Jetson TX2 Bluetooth : [https://devtalk.nvidia.com/default/topic/1028374/jetson-tx2-bluetooth-device-management/]
+Jetson TX2 Bluetooth : (https://devtalk.nvidia.com/default/topic/1028374/jetson-tx2-bluetooth-device-management/)
